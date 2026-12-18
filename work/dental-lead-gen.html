@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dental lead generation, Concept Corner — Anant Chand</title>
+<meta name="description" content="A Concept Corner demand test on 1% of dental traffic, run end to end with Claude: PRD, test plan, research, explorations, a coded prototype and a live test that captured 11 leads at a 25% lead capture rate.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dental lead generation, brief to live test with AI — Anant Chand">
+<meta property="og:description" content="11 leads, a 25% lead capture rate and 78.6% form completion on a 1% demand test.">
+<meta property="og:image" content="../assets/img/dental/slide-01.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0B0E">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218i">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="../index.html">Anant Chand</a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../more-work.html">More work</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../ai.html"><span class="nav-l">How I work with AI</span><span class="nav-s">AI process</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article>
+
+    <header class="wrap cs-header">
+      <p class="eyebrow">Case study — Pearl (formerly JustAnswer) · Concept Corner</p>
+      <h1>Dental lead generation, brief to live test with AI</h1>
+      <p class="cs-header__outcome">
+        A Concept Corner test: take a page with plenty of traffic, use 1% of it, and find
+        out if an idea has real demand. I ran this one end to end with Claude — from PRD to
+        a live test that captured 11 leads.
+      </p>
+
+      <dl class="facts">
+        <div><dt>My role</dt><dd>Product designer, end to end — PRD, test plan, research, design, prototype</dd></div>
+        <div><dt>Team</dt><dd>Customer Acquisition team</dd></div>
+        <div><dt>Test</dt><dd>1% of US dental search traffic · Dec 10–16, 2026</dd></div>
+        <div><dt>Platform</dt><dd>Responsive web: desktop and mobile</dd></div>
+        <div><dt>Live page</dt><dd><a href="https://www.justanswer.com/sip/dental" target="_blank" rel="noopener">justanswer.com/sip/dental ↗</a> (control)</dd></div>
+      </dl>
+
+      <ul class="stat-row">
+        <li><p class="stat-row__big">25%</p><p>Lead capture rate: 11 leads from 44 visits</p></li>
+        <li><p class="stat-row__big">78.6%</p><p>Of people who started the form finished it</p></li>
+        <li><p class="stat-row__big">64% / 36%</p><p>Desktop vs mobile traffic — a surprise for everyone</p></li>
+      </ul>
+
+      <div class="summary prose">
+        <h2>The short version</h2>
+        <ul>
+          <li>The brief: do the whole thing with AI — PRD, test plan, design, the Asana and Confluence wiki, and the Testing Portal entry.</li>
+          <li>I briefed Claude with everything attached and built agents that wrote the PRD and the test plan; success metrics came from a screenshot I fed in.</li>
+          <li>I researched through the same setup, diverged into several explorations, converged on one direction and built a clickable prototype, ready to ship.</li>
+          <li>The control was static: a chat box in about 20% of the page and a plain image filling the rest. I replaced the image with video so people stay, and pre-filled the ZIP code from the browser.</li>
+          <li>Outcome: 11 leads, a 25% lead capture rate and 78.6% form completion — enough leads that it surprised my manager. An early signal on a small sample.</li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="wrap cs-section" aria-labelledby="ai">
+      <h2 id="ai">Everything with AI, from PRD to Testing Portal</h2>
+      <ol class="steps">
+        <li><h3>Brief Claude with everything</h3><p>The brief, traffic data and requirements attached in one place, so every later step started from the same context.</p></li>
+        <li><h3>Agents for the paperwork</h3><p>Agents I built wrote the PRD and the test plan. I gave them a screenshot of the success metrics and they worked them in.</p></li>
+        <li><h3>Research, then diverge</h3><p>Traffic data, a competitor review and six user problems, then several explorations: a guided symptom flow, a checkup reminder assistant and a low-fi option.</p></li>
+        <li><h3>Converge and prototype</h3><p>Two directions narrowed to one, then clickable flows on desktop and mobile and a coded build from Figma with Claude Code.</p></li>
+        <li><h3>Ship through Concept Corner</h3><p>Deployed with Swap, tracked with GA4 and PostHog, set up in the Testing Portal for 1% of US dental traffic, with the wiki in Asana and Confluence.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap cs-section" aria-labelledby="change">
+      <h2 id="change">What I changed from the control</h2>
+      <ul class="decisions">
+        <li>
+          <h4>A page that holds attention</h4>
+          <p>The control was a static image with a chat panel taking about 20% of the landing page. I replaced the image with video, so people who arrive in pain have a reason to stay.</p>
+        </li>
+        <li>
+          <h4>The ZIP code, already filled in</h4>
+          <p>The page reads the ZIP from what the browser already has, so the first ask is a confirmation, not a question.</p>
+        </li>
+        <li>
+          <h4>Two short steps</h4>
+          <p>ZIP, then what you need — tooth pain, checkup, braces or other — then name and mobile.</p>
+        </li>
+        <li>
+          <h4>An honest ending</h4>
+          <p>Booking isn’t live yet, so the confirmation says so: “We’ve noted your request” and we’ll text when matching is ready.</p>
+        </li>
+      </ul>
+<div class="compare" aria-label="Control and variation, side by side">
+        <figure class="compare__col">
+          <p class="compare__tag">Control · live today</p>
+          <img src="../assets/img/dental/control-hero.webp" width="1600" height="893" loading="lazy" alt="Control page: a photo of a dentist fills the left, with the headline Chat with a Dentist online without leaving your house; a chat panel with the Pearl chatbot sits on the right.">
+          <img src="../assets/img/dental/control-included.webp" width="1600" height="881" loading="lazy" alt="Control page further down: a What's included list beside the same sticky chat panel, with an Ask your question here tooltip.">
+          <figcaption>A still photo and a chat panel. The only ask is “Describe your issue”.</figcaption>
+        </figure>
+        <figure class="compare__col">
+          <p class="compare__tag compare__tag--new">Variation · tested</p>
+          <img src="../assets/img/dental/variation-hero.webp" width="1600" height="892" loading="lazy" alt="Variation page: a video of a patient and dentist talking fills the left; on a dark blue panel, In pain? Start here, the headline Tooth pain? Find a dentist near you, and a ZIP code field pre-filled with 10001 above a Find a dentist near me button.">
+          <figcaption>Video instead of a still, one clear promise, and the ZIP already filled in.</figcaption>
+        </figure>
+      </div>
+      <p class="compare__links">
+        <a class="btn btn--primary" href="https://www.justanswer.com/sip/dental" target="_blank" rel="noopener">See the control live ↗</a>
+      </p>
+    </section>
+
+    <section class="wrap cs-section" aria-labelledby="deck">
+      <h2 id="deck">The presentation</h2>
+      <p>How I pitched it. Tap any slide to open it full size.</p>
+      <ol class="slides">
+        <li class="reveal"><figure><a href="../assets/img/dental/slide-01.webp" target="_blank" rel="noopener"><img src="../assets/img/dental/slide-01.webp" alt="Cover: Dental Lead Generation, Concept Corner, by Anant Chand, Product Designer II, with a smiling tooth character in sunglasses." width="1920" height="1080" decoding="async"></a><figcaption><span>01</span> Cover</figcaption></figure></li>
+        <li class="reveal"><figure><a href="../assets/img/dental/slide-02.webp" target="_blank" rel="noopener"><img src="../assets/img/dental/slide-02.webp" alt="The problem and the bet: people in pain don’t know where to start. 73% of US adults report dental fear. Bounce rate 65% on JustAnswer vs 38% on Zocdoc. Our bet: a quick, honest way to say what they need will get enough people to leave their details to show real demand for dentist matching." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption><span>02</span> The problem and the bet</figcaption></figure></li>
+        <li class="reveal"><figure><a href="../assets/img/dental/slide-03.webp" target="_blank" rel="noopener"><img src="../assets/img/dental/slide-03.webp" alt="The process: brief to test-ready in under two weeks. Brief, research, diverge, converge, prototype, ship-ready. Seven design rounds in Figma; AI did the heavy lifting, I did the choosing." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption><span>03</span> The process</figcaption></figure></li>
+        <li class="reveal"><figure><a href="../assets/img/dental/slide-04.webp" target="_blank" rel="noopener"><img src="../assets/img/dental/slide-04.webp" alt="Direction A: two short steps and an honest ending. A landing page asking for a ZIP code with Find a dentist, then your need, your details and a saved confirmation on mobile." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption><span>04</span> What we have today</figcaption></figure></li>
+        <li class="reveal"><figure><a href="../assets/img/dental/slide-05.webp" target="_blank" rel="noopener"><img src="../assets/img/dental/slide-05.webp" alt="From Figma to a real 1% test without a sprint: Figma and Figma MCP, Claude Code, Swap Concept Corner deploy with GA4 and PostHog, and the Testing Portal for 1% of US dental search traffic." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption><span>05</span> Prototyping and shipping with Swap</figcaption></figure></li>
+        <li class="reveal"><figure><a href="../assets/img/dental/slide-06.webp" target="_blank" rel="noopener"><img src="../assets/img/dental/slide-06.webp" alt="My AI workflow: frame, generate, critique, share at 30%, ship. A table of tools — Claude, Figma MCP, Figma AI images, a design critic skill, Claude Code and Swap — with what each did and what I still owned." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption><span>06</span> My AI workflow and what I learned</figcaption></figure></li>
+        <li class="reveal"><figure><a href="../assets/img/dental/slide-07.webp" target="_blank" rel="noopener"><img src="../assets/img/dental/slide-07.webp" alt="Thank you. Questions, feedback and wild ideas are all welcome." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption><span>07</span> Thank you</figcaption></figure></li>
+      </ol>
+    </section>
+
+    <section class="wrap cs-section" aria-labelledby="results">
+      <h2 id="results">Results</h2>
+      <ul>
+        <li><strong>11 leads</strong> captured from <strong>44 visits</strong> and 10 unique users — a <strong>25% lead capture rate</strong>.</li>
+        <li><strong>78.6%</strong> of people who started the form finished it, and <strong>100%</strong> of submitters reached the confirmation screen.</li>
+        <li><strong>64% desktop, 36% mobile</strong> — the opposite of what everyone expected.</li>
+        <li>The biggest drop is the first step: 44 viewed the page, 14 gave a ZIP, 13 picked a need, 11 submitted and 11 reached confirmation.</li>
+      </ul>
+      <div class="insight">
+        <b>Key insight</b>
+        Once people start, they finish. The work now is the very first ask: 30 of 44
+        visitors left before entering a ZIP.
+      </div>
+      <ol class="slides">
+        <li class="reveal"><figure><a href="../assets/img/dental/results-01.webp" target="_blank" rel="noopener"><img src="../assets/img/dental/results-01.webp" alt="Test results at a glance, Dec 10–16: 44 visits, 10 unique users, 11 leads captured, 25% lead capture rate, 78.6% of people who started the form finished it, 100% of submitters saw the confirmation, 64% desktop and 36% mobile traffic. Early signal only: data includes non-production traffic." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption><span>R1</span> Results at a glance</figcaption></figure></li>
+        <li class="reveal"><figure><a href="../assets/img/dental/results-02.webp" target="_blank" rel="noopener"><img src="../assets/img/dental/results-02.webp" alt="Where people drop off: 44 landing views, 14 gave a ZIP (31.8%, a 68% drop), 13 selected a dental need, 11 submitted name and mobile, 11 reached confirmation (25%). 30 of 44 visitors left without entering a ZIP." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption><span>R2</span> Where people drop off</figcaption></figure></li>
+        <li class="reveal"><figure><a href="../assets/img/dental/results-03.webp" target="_blank" rel="noopener"><img src="../assets/img/dental/results-03.webp" alt="What it means and next steps. Working: 78.6% form completion, an easy dental-need step, 100% reached confirmation, a promising 25% lead rate. Needs fixing: 68% leave at the ZIP step, 12 validation failures, check mobile form UX, and a tiny sample mixed with test traffic." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption><span>R3</span> What it means and next steps</figcaption></figure></li>
+      </ol>
+      <p class="meta">An early signal, not a verdict: the sample is small and includes some non-production traffic, as the results slide notes.</p>
+    </section>
+
+    <section class="wrap cs-section" aria-labelledby="next">
+      <h2 id="next">What I’d do next</h2>
+      <ul>
+        <li><strong>Fix the first step.</strong> 68% leave at the ZIP step; test making the first ask feel later or clearer.</li>
+        <li><strong>Fix validation.</strong> 12 validation failures were blocking people from getting through the form.</li>
+        <li><strong>Check the mobile form.</strong> Mobile was 36% of traffic; its form UX needs its own look.</li>
+        <li><strong>Run it longer, on clean traffic.</strong> Then go or no-go on a full A/B test.</li>
+      </ul>
+    </section>
+
+    <nav class="wrap pager" aria-label="More case studies">
+      <a href="pearl-conversational-ai.html">
+        <p class="eyebrow">Previous</p>
+        <strong>← Pearl conversational AI</strong>
+      </a>
+      <a href="seo-answer-pages.html">
+        <p class="eyebrow">Next case study</p>
+        <strong>SEO answer pages →</strong>
+      </a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>© 2026 Anant Chand</p>
+    <p><a href="mailto:anantchand@gmail.com">Get in touch</a></p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js?v=20261218i" defer></script>
+</body>
+</html>

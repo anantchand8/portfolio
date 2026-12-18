@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pearl conversational AI redesign — Anant Chand</title>
+<meta name="description" content="Redesigning the AI chat on Pearl's expert answer pages so it earns attention without blocking the content, with clear AI labelling and a visible route to a human expert.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Making an AI assistant worth talking to — Anant Chand">
+<meta property="og:description" content="How I redesigned the AI chat on expert answer pages for trust on mobile and on sensitive topics.">
+<meta property="og:image" content="../assets/img/og-pearl.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0B0E">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218i">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="../index.html">Anant Chand</a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../more-work.html">More work</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../ai.html"><span class="nav-l">How I work with AI</span><span class="nav-s">AI process</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <article>
+
+    <!-- ===== Header ===== -->
+    <header class="wrap cs-header">
+      <p class="eyebrow">Case study — Pearl (formerly JustAnswer)</p>
+      <h1>Making an AI assistant worth talking to</h1>
+      <p class="cs-header__outcome">
+        A redesign of the AI chat on expert answer pages, so it earns attention without
+        burying the answer people arrived to read — on mobile, and on health, legal and
+        money questions where trust is fragile.
+      </p>
+
+      <dl class="facts">
+        <div>
+          <dt>My role</dt>
+          <dd><span class="tbd">MY EXACT ROLE: confirm whether I designed the A/B-tested version</span></dd>
+        </div>
+        <div>
+          <dt>Team</dt>
+          <dd>Product manager, engineering, data science, content</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd><span class="tbd">DATES</span></dd>
+        </div>
+        <div>
+          <dt>Platform</dt>
+          <dd>Responsive web, mobile first</dd>
+        </div>
+      </dl>
+
+      <div class="summary prose">
+        <h2>The short version</h2>
+        <ul>
+          <li>People land on an answer page from search. They want the answer, not a chat window.</li>
+          <li>Earlier tests showed that interrupting the read costs more than it earns.</li>
+          <li>I found four trust gaps: unclear AI labelling, an inconsistent bot identity, no visible route to a human expert, and too much friction on mobile.</li>
+          <li>I designed the chat as a companion to the answer rather than a gate in front of it, added voice input, and built a coded prototype to test the interaction.</li>
+          <li>Outcome: <span class="tbd">ONLY IF CONFIRMED AND APPROVED: landing-page conversion results</span></li>
+        </ul>
+      </div>
+
+      <figure class="shot">
+        <div class="mock mock--wide" role="img" aria-label="The Pearl assistant's entry point: a card headed &quot;MG HS not charging?&quot;, labelled &quot;Pearl (AI) — tap an answer to send it&quot;, with three tappable answers: Says &quot;connecting&quot;, No buzz from the port, and Something else.">
+          <div class="mock__ghost" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="mock__card">
+            <div class="mock__head">
+              <svg class="mock__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <circle cx="32" cy="32" r="27" fill="none" stroke="#0E86D0" stroke-width="4"
+                        stroke-linecap="round" stroke-dasharray="132 38" transform="rotate(-128 32 32)"/>
+                <text x="32" y="38" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif"
+                      font-size="17" font-weight="700" fill="#0E2B46">Pearl</text>
+              </svg>
+              <div>
+                <p class="mock__title">MG HS not charging?</p>
+                <p class="mock__sub">Pearl (AI) · tap an answer to send it</p>
+              </div>
+              <p class="mock__close" aria-hidden="true">×</p>
+            </div>
+            <div class="mock__chips">
+              <span>Says “connecting”</span>
+              <span>No buzz from the port</span>
+              <span>Something else</span>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          The entry point: labelled as AI before the first reply, and asking for a tap rather
+          than a typed question. Rebuilt here in CSS from the prototype.
+        </figcaption>
+      </figure>
+
+      <p class="btn-row" style="margin-top: var(--s-6)">
+        <a class="btn btn--primary" href="https://pearl-bot-redesign.azurewebsites.net/" target="_blank" rel="noopener">
+          Open the live prototype ↗
+        </a>
+      </p>
+    </header>
+
+    <!-- ===== Context ===== -->
+    <section class="wrap cs-section" aria-labelledby="context">
+      <h2 id="context">Context</h2>
+      <p>
+        Pearl answers questions with verified human experts. A large share of visitors
+        arrive from a search result: they typed a question into Google, found a page where
+        an expert had already answered something similar, and clicked.
+      </p>
+      <p>
+        That visit has a very specific shape. The person is mid-task, often on a phone,
+        often worried — a symptom, a letter from a landlord, a tax notice. They are
+        skimming for one thing: does this page answer my question?
+      </p>
+      <p>
+        The AI assistant on these pages is the bridge from that general answer to their
+        specific situation. It only works if it shows up at the right moment and is honest
+        about what it is.
+      </p>
+      <div class="insight">
+        <b>Key insight</b>
+        The visitor did not come for a chat. The chat has to earn the conversation by
+        being useful after the answer, not by standing in front of it.
+      </div>
+    </section>
+
+    <!-- ===== Problem ===== -->
+    <section class="wrap cs-section" aria-labelledby="problem">
+      <h2 id="problem">Problem</h2>
+      <p>
+        The chat had to start conversations without blocking the content. Two constraints
+        made this hard.
+      </p>
+      <p>
+        <strong>Mobile.</strong> On a small screen, any persistent chat element takes space
+        that the answer needs. Overlays cover the text. Full-screen takeovers lose the page.
+        Every pixel the chat claims is a pixel of the reason the person came.
+      </p>
+      <p>
+        <strong>Sensitive topics.</strong> On health, legal and money questions, a bot that
+        feels like a bait-and-switch does real damage. If someone thinks they are talking to
+        a person and then finds out they were not, they stop trusting the whole product —
+        including the human experts who are the actual service.
+      </p>
+      <figure class="shot">
+        <div class="shot__frame">
+          <p class="shot__label">Image needed</p>
+          <p class="shot__note">Annotated screenshot of the previous experience showing where the chat competed with the answer.</p>
+        </div>
+        <figcaption>Where the old entry point sat, and what it covered on a 375px screen.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== My role ===== -->
+    <section class="wrap cs-section" aria-labelledby="role">
+      <h2 id="role">My role</h2>
+      <p class="tbd tbd--block">
+        MY EXACT ROLE: confirm whether I designed the A/B-tested version, or whether I
+        owned the research and design directions while a different version went into the
+        test. Replace this block with the confirmed description before publishing.
+      </p>
+      <p>
+        What is not in question: I led the trust analysis, produced the design directions
+        described below, designed the voice input interaction, and built the coded
+        prototype the team reviewed.
+      </p>
+    </section>
+
+    <!-- ===== Approach ===== -->
+    <section class="wrap cs-section" aria-labelledby="approach">
+      <h2 id="approach">Approach and key decisions</h2>
+
+      <h3>I started with what we had already tested</h3>
+      <p>
+        Rather than opening Figma, I read back through the earlier experiments on these
+        pages. The pattern was consistent: changes that interrupted the read underperformed,
+        and changes that added clarity did better than changes that added persuasion. That
+        gave me a rule for the whole project — do not buy attention, earn it.
+      </p>
+
+      <h3>Then I named the trust gaps</h3>
+      <p>
+        I went through the live experience as four different people with four different
+        kinds of question, and wrote down every moment I would have hesitated. They grouped
+        into four gaps.
+      </p>
+
+      <ul class="decisions">
+        <li>
+          <h4>1. AI labelling</h4>
+          <p>It was not always obvious, at a glance, that the replies were generated.</p>
+          <p class="tradeoff"><b>Decision:</b> label the assistant plainly at the point of first reply, not only in a header someone has already scrolled past.</p>
+        </li>
+        <li>
+          <h4>2. Inconsistent bot identity</h4>
+          <p>The assistant presented itself differently in different places, which read as carelessness and invited the question "who am I actually talking to?"</p>
+          <p class="tradeoff"><b>Decision:</b> one name, one avatar, one voice everywhere, defined as a reusable component.</p>
+        </li>
+        <li>
+          <h4>3. No visible route to a human</h4>
+          <p>The route to a verified expert existed but was easy to miss, so the AI felt like a wall rather than a doorway.</p>
+          <p class="tradeoff"><b>Decision:</b> keep the human route visible throughout the conversation. <b>Trade-off:</b> some people leave the AI earlier — which is the right outcome when the question needs a person.</p>
+        </li>
+        <li>
+          <h4>4. Mobile friction</h4>
+          <p>Typing a detailed health or legal question on a phone keyboard is genuine work, and the question quality drops because of it.</p>
+          <p class="tradeoff"><b>Decision:</b> add voice input as a first-class way to start. <b>Trade-off:</b> an extra permission prompt, so voice is offered, never forced.</p>
+        </li>
+      </ul>
+
+      <div class="insight">
+        <b>Key insight</b>
+        Trust was not one problem. It was four small, specific, fixable ones — and each
+        could be designed and tested on its own.
+      </div>
+
+      <h3>Design directions</h3>
+      <p>
+        I explored directions that differed in one thing: how much of the page the chat is
+        allowed to claim, and when.
+      </p>
+      <div class="compare">
+        <figure class="shot">
+          <div class="shot__frame shot__frame--tall">
+            <p class="shot__label">Image needed</p>
+            <p class="shot__note">Direction A — chat anchored below the answer.</p>
+          </div>
+          <figcaption>Direction A: the chat waits until the answer has been read.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot__frame shot__frame--tall">
+            <p class="shot__label">Image needed</p>
+            <p class="shot__note">Direction B — persistent, collapsed entry point.</p>
+          </div>
+          <figcaption>Direction B: always available, never covering the text.</figcaption>
+        </figure>
+      </div>
+      <p>
+        Comparing them side by side on a real phone made the decision quick. The direction
+        that respected the read was the one we could defend on sensitive topics, and it was
+        also the one that matched what earlier tests had told us.
+      </p>
+    </section>
+
+    <!-- ===== What I built ===== -->
+    <section class="wrap cs-section" aria-labelledby="built">
+      <h2 id="built">What I built</h2>
+      <p>
+        I built a working prototype in HTML, CSS and JavaScript rather than a clickable
+        Figma file. Chat is a timing problem — how a reply arrives, how long the pause
+        feels, what the voice button does under your thumb — and none of that is visible
+        in a static mock.
+      </p>
+      <p>The prototype covered the states that actually decide whether a conversation starts:</p>
+      <ul>
+        <li>First impression, with the AI label in place</li>
+        <li>Typing, waiting and streaming replies</li>
+        <li>Voice input: idle, listening, transcribing, error</li>
+        <li>Handover to a human expert, from any point in the conversation</li>
+        <li>Empty, error and no-permission states</li>
+      </ul>
+      <figure class="shot">
+        <div class="shot__frame shot__frame--wide">
+          <p class="shot__label">Looping clip needed</p>
+          <p class="shot__note">Short muted MP4/WebM of voice input: tap, listen, transcribe, send. Autoplay, loop, no audio.</p>
+        </div>
+        <figcaption>Voice input in the coded prototype.</figcaption>
+      </figure>
+      <div class="insight">
+        <b>Key insight</b>
+        Building it myself changed the conversation with engineering. We stopped reviewing
+        pictures of an interaction and started reviewing the interaction.
+      </div>
+    </section>
+
+    <!-- ===== Results ===== -->
+    <section class="wrap cs-section" aria-labelledby="results">
+      <h2 id="results">Results, and what we learned</h2>
+      <p class="tbd tbd--block">
+        ONLY IF CONFIRMED AND APPROVED: landing-page conversion results. Until these are
+        sourced and cleared, this section describes what was tested and what we learned —
+        no numbers.
+      </p>
+      <p>What was tested:</p>
+      <ul>
+        <li>A redesigned chat entry point on expert answer pages, against the existing experience.</li>
+        <li>Clear AI labelling and a consistent assistant identity.</li>
+        <li>A persistent, visible route to a human expert.</li>
+        <li>Voice as an alternative to typing on mobile.</li>
+      </ul>
+      <p>What we learned:</p>
+      <ul>
+        <li>Clarity beat persuasion again. Saying plainly what the assistant is cost us nothing and made the handover to a human feel like a feature rather than a failure.</li>
+        <li>The read comes first. Any treatment that competed with the answer underperformed one that waited.</li>
+        <li>Voice is a real unlock on mobile for long, messy, personal questions — the ones where typing is most likely to make someone give up.</li>
+      </ul>
+    </section>
+
+    <!-- ===== Next ===== -->
+    <section class="wrap cs-section" aria-labelledby="next">
+      <h2 id="next">What I'd do next</h2>
+      <ul>
+        <li><strong>Test the trust changes separately.</strong> Labelling, identity and the human route shipped together. I would like to know what each one is worth on its own.</li>
+        <li><strong>Look at the question, not just the click.</strong> Starting a conversation is a weak signal. I would measure whether the first message is specific enough for the assistant to be useful.</li>
+        <li><strong>Treat sensitive topics as their own design problem.</strong> A health question and a "how do I cancel" question deserve different openings. Right now they get the same one.</li>
+        <li><strong>Finish the voice story.</strong> Voice input works. Voice output, interruption and correction are untouched.</li>
+      </ul>
+    </section>
+
+    <nav class="wrap pager" aria-label="More case studies">
+      <a href="double-nudge.html">
+        <p class="eyebrow">Previous</p>
+        <strong>← Ask twice</strong>
+      </a>
+      <a href="dental-lead-gen.html">
+        <p class="eyebrow">Next case study</p>
+        <strong>Dental lead generation, 0 to 1 →</strong>
+      </a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>© 2026 Anant Chand</p>
+    <p><a href="mailto:anantchand@gmail.com">Get in touch</a></p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js?v=20261218i" defer></script>
+</body>
+</html>

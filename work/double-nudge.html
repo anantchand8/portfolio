@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask twice — Anant Chand</title>
+<meta name="description" content="A static block at the bottom of the page became a nudge that asks twice. Same component, almost no build cost — and it won on both UIs.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ask twice — Anant Chand">
+<meta property="og:description" content="A lean test on a component we already had. It won on the legacy UI and the new one.">
+<meta property="og:image" content="../assets/img/og-nudge.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0B0E">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218i">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="../index.html">Anant Chand</a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../more-work.html">More work</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../ai.html"><span class="nav-l">How I work with AI</span><span class="nav-s">AI process</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article>
+
+    <header class="wrap cs-header">
+      <p class="eyebrow">Case study — Pearl (formerly JustAnswer)</p>
+      <h1>Ask twice</h1>
+      <p class="cs-header__outcome">
+        A static block at the bottom of the answer page became a nudge that asks once,
+        waits, then asks again. Pearl engagement rose about 77% — and the build cost was
+        close to nothing.
+      </p>
+
+      <dl class="facts">
+        <div><dt>My role</dt><dd>Product designer — hypothesis, design, test plan</dd></div>
+        <div><dt>Team</dt><dd>Engineering, analytics, QA</dd></div>
+        <div><dt>Timeline</dt><dd>Q3 2023</dd></div>
+        <div><dt>Platform</dt><dd>Mobile and desktop web · legacy and new UI</dd></div>
+      </dl>
+
+      <div class="summary prose">
+        <h2>The short version</h2>
+        <ul>
+          <li>The control was a static block below the answer — an expert's photo, their credentials, a message box and a button. It sat there and waited to be noticed.</li>
+          <li>I took that same component and turned it into a nudge that speaks first.</li>
+          <li>If you ignored it and kept reading, we let you. Then we asked a second time — this time with the page dimmed behind it.</li>
+          <li>The component already existed, so the engineering effort was close to zero. It shipped fast.</li>
+          <li>We ran it on both answer-page UIs, the legacy one and the new one. It won on both.</li>
+          <li>About a 77% increase in Pearl engagement, about a 50% lift once normalised. It won an internal award — ₹25,000.</li>
+        </ul>
+      </div>
+
+      <div class="compare">
+        <figure class="shot">
+          <div class="mock mock--phone" role="img" aria-label="The control: the legacy answer page with a static Ask Your Own Question block and no nudge.">
+            <div class="phone">
+              
+              <div class="ja">
+                <div class="ja__card">
+                  <div class="ja__bar">
+                    <span class="ja__logo"><i>just</i>answer<span class="ja__vert">Medical</span></span>
+                    <p class="ja__connect">Connect one-on-one with an expert who will answer your question</p>
+                    <p class="ja__crumb">Ask an Expert › Medical Questions</p>
+                  </div>
+                  <p class="ja__rated">This answer was rated: <em>★★★★★</em></p>
+                  <p class="ja__q">Is it safe to take ibuprofen with my blood pressure medicine?</p>
+                  <p class="ja__prev">A verified expert answered this question… <b>Show More</b></p>
+                  <p class="ja__cta">Ask Your Own Medical Question</p>
+                  <div class="ja__exp">
+                    <span class="ja__pic"></span>
+                    <span><b>Dr. Cameron, Doctor</b>
+                      <span>Satisfied Customers: 12,910</span>
+                      <span>Experience: Board Certified in Emergency Medicine</span></span>
+                  </div>
+                  <div class="ja__lines"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+          <figcaption>Control. The ask sits in the page and waits.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="mock mock--phone" role="img" aria-label="First nudge: the same page with a welcome bubble and avatar at the bottom.">
+            <div class="phone">
+              <p class="phone__step phone__step--muted" aria-hidden="true">1</p>
+              <div class="ja">
+                <div class="ja__card">
+                  <div class="ja__bar">
+                    <span class="ja__logo"><i>just</i>answer<span class="ja__vert">Medical</span></span>
+                    <p class="ja__connect">Connect one-on-one with an expert who will answer your question</p>
+                    <p class="ja__crumb">Ask an Expert › Medical Questions</p>
+                  </div>
+                  <p class="ja__rated">This answer was rated: <em>★★★★★</em></p>
+                  <p class="ja__q">Is it safe to take ibuprofen with my blood pressure medicine?</p>
+                  <p class="ja__prev">A verified expert answered this question… <b>Show More</b></p>
+                  <p class="ja__cta">Ask Your Own Medical Question</p>
+                  <div class="ja__exp">
+                    <span class="ja__pic"></span>
+                    <span><b>Dr. Cameron, Doctor</b>
+                      <span>Satisfied Customers: 12,910</span>
+                      <span>Experience: Board Certified in Emergency Medicine</span></span>
+                  </div>
+                  <div class="ja__lines"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+              </div><div class="nb">
+                <p class="nb__msg">Welcome! How can I help you with your question?</p>
+                <span class="nb__av"><i>1</i></span>
+              </div>
+              
+            </div>
+          </div>
+          <figcaption>First nudge. A welcome, over a page you can still read.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <section class="wrap cs-section" aria-labelledby="context">
+      <h2 id="context">Context</h2>
+      <p>
+        Most people arrive on an expert answer page from a search result. They read, they
+        get most of what they needed, and they leave. Pearl — the assistant that turns a
+        general answer into advice about their own situation — was right there. Most people
+        never opened it.
+      </p>
+      <p>
+        Pearl engagement was the number the team cared about. Not clicks, not scroll depth:
+        whether a real conversation started.
+      </p>
+      <div class="insight">
+        <b>Key insight</b>
+        The ask was not missing. It was passive. A block that sits and waits is not an
+        invitation — it is furniture.
+      </div>
+    </section>
+
+    <section class="wrap cs-section" aria-labelledby="control">
+      <h2 id="control">The component we already had</h2>
+      <p>
+        Below the answer sat a block built for exactly this job: the expert's photo, how
+        many customers they had helped, their credentials, a message box, a note that they
+        were online, and a button.
+      </p>
+      <p>
+        Nothing wrong with it. It just required the reader to finish, scroll to the end,
+        notice it, and decide — four things in a row, any of which could not happen.
+      </p>
+
+      <figure class="shot">
+        <div class="mock mock--comp" role="img" aria-label="The source component: a teal block headed Ask Dr. Cameron Your Own Question, with the expert's photo, satisfied customer count, experience, a message box, an online note and an orange Get an Answer button.">
+          <div class="comp5">
+            <p class="comp5__h">Ask Dr. Cameron Your Own Question</p>
+            <div class="comp5__row">
+              <span class="comp5__pic"></span>
+              <p><b>Satisfied Customers:</b> 12,910<br>
+                 <b>Experience:</b> Board Certified in Emergency Medicine, Ivy League trained</p>
+            </div>
+            <div class="comp5__area"></div>
+            <p class="comp5__online">Dr. Cameron is online now</p>
+            <p class="comp5__btn">Get an Answer</p>
+          </div>
+        </div>
+        <figcaption>The component everything else was built from. It already worked — it just sat too far down the page.</figcaption>
+      </figure>
+
+      <div class="insight">
+        <b>Key insight</b>
+        Everything that followed was this component, re-timed and reskinned. That is why
+        the test cost almost nothing to build.
+      </div>
+    </section>
+
+    <section class="wrap cs-section" aria-labelledby="role">
+      <h2 id="role">My role</h2>
+      <p>
+        I owned the hypothesis, the design, and the test plan. Engineering built it,
+        analytics defined and read the measurement, QA kept the variants honest. A small,
+        fast, tightly-run team effort.
+      </p>
+    </section>
+
+    <section class="wrap cs-section" aria-labelledby="approach">
+      <h2 id="approach">Approach and key decisions</h2>
+
+      <h3>Lean first: what is the smallest thing that answers the question?</h3>
+      <p>
+        The obvious move was a redesign. I did not propose one. The component was already
+        built and shipped, so reusing it meant the engineering effort was close to
+        negligible and the test could be live in days rather than a quarter.
+      </p>
+      <p>
+        If the result was good, we would have learned something real for almost nothing.
+        If it was bad, we would have spent almost nothing to find out.
+      </p>
+
+      <ul class="decisions">
+        <li>
+          <h4>Let the first nudge be ignorable</h4>
+          <p>A welcome, at the bottom, over a page you can still read. Carrying on reading is a real, respected choice.</p>
+          <p class="tradeoff"><b>Trade-off:</b> a soft first ask converts less. It buys you the right to ask again.</p>
+        </li>
+        <li>
+          <h4>Ask a second time, after the read</h4>
+          <p>If someone kept reading, we waited, then brought the same assistant back — at the point where a real question has formed.</p>
+          <p class="tradeoff"><b>Trade-off:</b> asking twice risks irritation, so it stops at two.</p>
+        </li>
+        <li>
+          <h4>Dim the page behind the second one</h4>
+          <p>A dark overlay behind the second nudge, with the full chat panel. By then the answer has done its job, so taking focus is fair rather than rude.</p>
+          <p class="tradeoff"><b>Trade-off:</b> this is the most aggressive thing on the page. It only works <em>because</em> it is second.</p>
+        </li>
+        <li>
+          <h4>Reuse the component, change the moment</h4>
+          <p>No new UI and no new code path. Only when it fires, how often, and what it says.</p>
+          <p class="tradeoff"><b>Trade-off:</b> no freedom to improve how it looked. In exchange, a clean read on timing alone — nothing else moved.</p>
+        </li>
+      </ul>
+
+      <div class="insight">
+        <b>Key insight</b>
+        The overlay was not the win. Letting people say "not yet" was. The dim only earns
+        its place after someone has already been given a way out.
+      </div>
+
+      <h3>Legacy UI</h3>
+      <div class="compare">
+        <figure class="shot">
+          <div class="mock mock--phone" role="img" aria-label="First nudge on the legacy UI: a welcome bubble at the bottom of the answer page.">
+            <div class="phone">
+              <p class="phone__step phone__step--muted" aria-hidden="true">1</p>
+              <div class="ja">
+                <div class="ja__card">
+                  <div class="ja__bar">
+                    <span class="ja__logo"><i>just</i>answer<span class="ja__vert">Medical</span></span>
+                    <p class="ja__connect">Connect one-on-one with an expert who will answer your question</p>
+                    <p class="ja__crumb">Ask an Expert › Medical Questions</p>
+                  </div>
+                  <p class="ja__rated">This answer was rated: <em>★★★★★</em></p>
+                  <p class="ja__q">Is it safe to take ibuprofen with my blood pressure medicine?</p>
+                  <p class="ja__prev">A verified expert answered this question… <b>Show More</b></p>
+                  <p class="ja__cta">Ask Your Own Medical Question</p>
+                  <div class="ja__exp">
+                    <span class="ja__pic"></span>
+                    <span><b>Dr. Cameron, Doctor</b>
+                      <span>Satisfied Customers: 12,910</span>
+                      <span>Experience: Board Certified in Emergency Medicine</span></span>
+                  </div>
+                  <div class="ja__lines"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+              </div><div class="nb">
+                <p class="nb__msg">Welcome! How can I help you with your question?</p>
+                <span class="nb__av"><i>1</i></span>
+              </div>
+              
+            </div>
+          </div>
+          <figcaption>Legacy UI — first nudge.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="mock mock--phone" role="img" aria-label="Second nudge on the legacy UI: the page dimmed behind a chat panel with the expert, an assistant message and a message box.">
+            <div class="phone">
+              <p class="phone__step" aria-hidden="true">2</p>
+              <div class="ja">
+                <div class="ja__card">
+                  <div class="ja__bar">
+                    <span class="ja__logo"><i>just</i>answer<span class="ja__vert">Medical</span></span>
+                    <p class="ja__connect">Connect one-on-one with an expert who will answer your question</p>
+                    <p class="ja__crumb">Ask an Expert › Medical Questions</p>
+                  </div>
+                  <p class="ja__rated">This answer was rated: <em>★★★★★</em></p>
+                  <p class="ja__q">Is it safe to take ibuprofen with my blood pressure medicine?</p>
+                  <p class="ja__prev">A verified expert answered this question… <b>Show More</b></p>
+                  <p class="ja__cta">Ask Your Own Medical Question</p>
+                  <div class="ja__exp">
+                    <span class="ja__pic"></span>
+                    <span><b>Dr. Cameron, Doctor</b>
+                      <span>Satisfied Customers: 12,910</span>
+                      <span>Experience: Board Certified in Emergency Medicine</span></span>
+                  </div>
+                  <div class="ja__lines"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+              </div>
+              <div class="phone__overlay"></div><div class="pop">
+                <div class="pop__head">
+                  <span class="pop__av"></span>
+                  <p class="pop__close" aria-hidden="true">×</p>
+                  <p class="pop__stars">★★★★★</p>
+                  <p class="pop__name">Verified Mechanic</p>
+                  <p class="pop__sub"><b>121,076</b> Satisfied customers</p>
+                </div>
+                <div class="pop__body">
+                  <p class="pop__who">Expert's Assistant</p>
+                  <div class="pop__row">
+                    <span class="pop__sm"></span>
+                    <p class="pop__msg">Welcome! What's going on with your car?</p>
+                  </div>
+                </div>
+                <div class="pop__foot">
+                  <p class="pop__input">Type your message…</p>
+                  <div class="pop__bottom">
+                    <span class="pop__online">3 Mechanics online now</span>
+                    <span class="pop__send">Send</span>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          <figcaption>Legacy UI — second nudge, page dimmed.</figcaption>
+        </figure>
+      </div>
+
+      <h3>New UI — the same component, reskinned</h3>
+      <p>
+        The answer pages existed in two designs at the time. We ran the test on both. The
+        component was the same in each; only the skin around it differed — different colour,
+        different vertical, ratings added to the header.
+      </p>
+      <div class="compare">
+        <figure class="shot">
+          <div class="mock mock--phone" role="img" aria-label="First nudge on the new UI: an indigo welcome bubble on the Dog Veterinary answer page.">
+            <div class="phone">
+              <p class="phone__step phone__step--muted" aria-hidden="true">1</p>
+              <div class="ja ja--new">
+                <div class="ja__card">
+                  <div class="ja__bar">
+                    <span class="ja__logo"><i>just</i>answer<span class="ja__vert">Dog Veterinary</span></span>
+                    <p class="ja__connect">Connect one-on-one with an expert who will answer your question</p>
+                    <p class="ja__crumb">Ask an Expert › Dog Veterinary Questions</p>
+                  </div>
+                  <p class="ja__rated">This answer was rated: <em>★★★★★</em></p>
+                  <p class="ja__q">My dog ate chocolate yesterday afternoon. Should I be worried?</p>
+                  <p class="ja__prev">A verified expert answered this question… <b>Show More</b></p>
+                  <p class="ja__cta">Ask Your Own Pet Question</p>
+                  <div class="ja__exp">
+                    <span class="ja__pic"></span>
+                    <span><b>Verified Pet Specialist</b>
+                      <span>Satisfied Customers: 13,362</span>
+                      <span>Experience: Dog Veterinary, Dog Medicine, Small Animal</span></span>
+                  </div>
+                  <div class="ja__lines"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+              </div><div class="nb nb--new">
+                <p class="nb__msg">Welcome! What's going on with your dog?</p>
+                <span class="nb__av"><i>1</i></span>
+              </div>
+              
+            </div>
+          </div>
+          <figcaption>New UI — first nudge.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="mock mock--phone" role="img" aria-label="Second nudge on the new UI: the page dimmed behind a chat panel with ratings, an assistant message and a Start chat button.">
+            <div class="phone">
+              <p class="phone__step" aria-hidden="true">2</p>
+              <div class="ja ja--new">
+                <div class="ja__card">
+                  <div class="ja__bar">
+                    <span class="ja__logo"><i>just</i>answer<span class="ja__vert">Dog Veterinary</span></span>
+                    <p class="ja__connect">Connect one-on-one with an expert who will answer your question</p>
+                    <p class="ja__crumb">Ask an Expert › Dog Veterinary Questions</p>
+                  </div>
+                  <p class="ja__rated">This answer was rated: <em>★★★★★</em></p>
+                  <p class="ja__q">My dog ate chocolate yesterday afternoon. Should I be worried?</p>
+                  <p class="ja__prev">A verified expert answered this question… <b>Show More</b></p>
+                  <p class="ja__cta">Ask Your Own Pet Question</p>
+                  <div class="ja__exp">
+                    <span class="ja__pic"></span>
+                    <span><b>Verified Pet Specialist</b>
+                      <span>Satisfied Customers: 13,362</span>
+                      <span>Experience: Dog Veterinary, Dog Medicine, Small Animal</span></span>
+                  </div>
+                  <div class="ja__lines"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+              </div>
+              <div class="phone__overlay"></div><div class="pop pop--new">
+                <div class="pop__head">
+                  <span class="pop__av"></span>
+                  <span>
+                    <p class="pop__name">Verified Pet Specialist</p>
+                    <p class="pop__sub">10 years of experience</p>
+                    <p class="pop__stars">★★★★★ 5.0 · 347 Satisfied customers</p>
+                  </span>
+                  <p class="pop__close" aria-hidden="true">×</p>
+                </div>
+                <div class="pop__trust">
+                  <span><b>Excellent</b> 13,095 reviews on</span>
+                  <em>★ Trustpilot 5.0</em>
+                  <i>Google 5.0</i>
+                </div>
+                <div class="pop__body">
+                  <p class="pop__who">Expert's Assistant</p>
+                  <div class="pop__row">
+                    <span class="pop__sm"></span>
+                    <p class="pop__msg">Welcome! What's going on with your dog?</p>
+                  </div>
+                </div>
+                <div class="pop__foot">
+                  <p class="pop__input">Ask your question</p>
+                  <div class="pop__bottom"><span class="pop__send">Start chat</span></div>
+                </div>
+              </div></div>
+            </div>
+          <figcaption>New UI — second nudge, same component reskinned.</figcaption>
+        </figure>
+      </div>
+      <p>
+        It won on both. That is what made it a decision rather than a result: a win that
+        survives two different designs is about behaviour, not about styling.
+      </p>
+    </section>
+
+    <section class="wrap cs-section" aria-labelledby="built">
+      <h2 id="built">What shipped</h2>
+      <ul>
+        <li>The static bottom block replaced by the same component, now arriving as a nudge.</li>
+        <li>A welcome you can ignore, over a page that stays readable.</li>
+        <li>A second nudge for anyone who kept reading, with the page dimmed behind the full chat panel.</li>
+        <li>A cap of two per visit.</li>
+        <li>The same test on the legacy and the new answer-page UI.</li>
+        <li>Engagement tracking agreed with analytics before the first line of code.</li>
+      </ul>
+    </section>
+
+    <section class="wrap cs-section" aria-labelledby="results">
+      <h2 id="results">Results</h2>
+      <ul>
+        <li><strong>About a 77% increase in Pearl engagement</strong> in the test.</li>
+        <li><strong>About a 50% lift once normalised.</strong></li>
+        <li><strong>A winner on both UIs</strong> — legacy and new.</li>
+        <li>Called a lean-test winner internally, and it won an award — ₹25,000.</li>
+      </ul>
+      <div class="insight">
+        <b>Key insight</b>
+        The cheapest change on the roadmap outperformed everything we had planned to build
+        instead. That changed how the team picked its next three tests.
+      </div>
+      <p>
+        What I take from it: when a component already exists, the question is rarely "how
+        should this look?" It is "is this arriving at the right moment, and is it asking?"
+        — and that is usually testable this week.
+      </p>
+    </section>
+
+    <section class="wrap cs-section" aria-labelledby="next">
+      <h2 id="next">What I'd do next</h2>
+      <ul>
+        <li>Find the ceiling. Two beat one — does three beat two, or does it start to annoy? I want the number where it turns.</li>
+        <li>Vary the second ask by topic. A health question and a billing question deserve different words at that moment.</li>
+        <li>Watch the conversations, not just the starts. More engagement is only good if the conversations are good.</li>
+      </ul>
+      <p class="meta" style="margin-top: var(--s-6)">
+        Built with engineering, measured with analytics, kept honest by QA. The test ran
+        clean because they made it run clean.
+      </p>
+      <p class="meta">
+        Screens are rebuilt in CSS from the original designs. Customer conversations and
+        expert names have been replaced with neutral placeholders.
+      </p>
+    </section>
+
+    <nav class="wrap pager" aria-label="More case studies">
+      <a href="pearl-pal.html">
+        <p class="eyebrow">Previous</p>
+        <strong>← Designing cute on purpose</strong>
+      </a>
+      <a href="pearl-conversational-ai.html">
+        <p class="eyebrow">Next case study</p>
+        <strong>Pearl conversational AI →</strong>
+      </a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>© 2026 Anant Chand</p>
+    <p><a href="mailto:anantchand@gmail.com">Get in touch</a></p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js?v=20261218i" defer></script>
+</body>
+</html>

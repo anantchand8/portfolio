@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pearl Pal — Anant Chand</title>
+<meta name="description" content="Designing cute on purpose: how I turned Pearl, a faceless AI intake bot with a 76% bounce rate, into Pearl Pal, an AI companion built on the science of cuteness and taught when not to be cute.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Designing cute on purpose — Anant Chand">
+<meta property="og:description" content="An AI companion people want to wait with. 20 live expressions, a cuteness dial and a motion spec, designed end to end with Claude and ChatGPT.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0B0E">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218i">
+<link rel="stylesheet" href="../assets/css/pearl-pal.css?v=20261218i">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="../index.html">Anant Chand</a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../more-work.html">More work</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../ai.html"><span class="nav-l">How I work with AI</span><span class="nav-s">AI process</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article>
+
+    <!-- ===== Header ===== -->
+    <header class="wrap cs-header">
+      <p class="eyebrow">Case study — Pearl (formerly JustAnswer)</p>
+      <h1>Designing cute on purpose</h1>
+      <p class="cs-header__outcome">
+        Pearl, our AI assistant, had a 76% bounce rate: three in four visitors left before an
+        expert could help. I designed Pearl Pal, an AI companion built on the science of
+        cuteness, so the wait feels like company. Then I taught it when not to be cute.
+      </p>
+
+      <div class="pp-panel pp-hero" data-pp-watch>
+        <div>
+          <p class="pp-bub" id="ppHeroBub" aria-live="polite">Hi, I'm Pearl. Tell me what's going on and I'll find the right expert for you.</p>
+          <p class="pp-hint">Tap Pal. It's alive.</p>
+        </div>
+        <div class="pp-heropal" id="ppHeroPal" role="button" tabindex="0" aria-label="Tap Pearl Pal"></div>
+      </div>
+
+      <ul class="pp-impact">
+        <li><b>20</b><span>live expressions, from hello to goodbye</span></li>
+        <li><b>14</b><span>eye shapes, so the eyes do most of the talking</span></li>
+        <li><b>1 dial</b><span>that lowers cuteness for legal, medical and urgent topics</span></li>
+      </ul>
+
+      <dl class="facts">
+        <div><dt>My role</dt><dd>Product designer, end to end</dd></div>
+        <div><dt>Built with</dt><dd>Claude and ChatGPT</dd></div>
+        <div><dt>Output</dt><dd>Character system, motion spec, live prototype</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+
+      <div class="summary prose">
+        <h2>The short version</h2>
+        <ul>
+          <li>People arrive at Pearl worried and leave while they wait for an expert. The bounce rate was 76%.</li>
+          <li>Research shows cute faces make people lean in, wait longer and forgive mistakes, so I designed cute on purpose.</li>
+          <li>Three concepts: Pearl Orb, Shelly and Pearl Pal. Pal won: on-brand and warm.</li>
+          <li>The real design work was restraint: a cuteness dial that drops for serious topics.</li>
+          <li>20 expressions, 14 eye shapes and a motion spec with real timings, built as a live coded prototype with Claude and ChatGPT.</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- ===== 1. Problem ===== -->
+    <section class="wrap cs-section" aria-labelledby="problem">
+      <h2 id="problem">The wait was where we lost people</h2>
+      <p class="pp-big">76%</p>
+      <p>
+        That was the bounce rate. Every one of those visitors arrived with a real problem and
+        left before an expert could help.
+      </p>
+      <p>
+        Picture one of them. It's evening, and a driver's MG won't charge: the screen says
+        "connecting" and never connects. They have work tomorrow. They open the site, and
+        Pearl starts the intake.
+      </p>
+      <div class="pp-panel">
+        <div class="pp-chat" aria-label="The intake as it was">
+          <p class="pp-msg u">My car shows connecting but never charges</p>
+          <p class="pp-msg b">Has it charged before? Is a timer set? Any warning lights?</p>
+          <div class="pp-chips"><span>Says "connecting"</span><span>No buzz from the port</span><span>Something else</span></div>
+        </div>
+      </div>
+      <p>
+        The questions were right. But it felt like a form at a counter with nobody behind it.
+        People are worried, they're about to pay, and nobody is with them while an expert is
+        found. So they leave.
+      </p>
+      <div class="insight">
+        <b>The brief I set myself</b>
+        How might we make waiting with Pearl feel like company, so fewer people leave,
+        without turning a serious product into a toy?
+      </div>
+    </section>
+
+    <!-- ===== 2. What is cute ===== -->
+    <section class="wrap cs-section" aria-labelledby="cute">
+      <h2 id="cute">What is "cute", really?</h2>
+      <p>
+        Cute isn't a style. It's a set of shapes our brains are wired to notice. In 1943 the
+        ethologist Konrad Lorenz named it the baby schema (Kindchenschema): the features of a
+        baby's face that make adults want to care for it.
+      </p>
+      <ul class="pp-traits">
+        <li><i>1</i><span><strong>Big head, round face, high forehead.</strong> The head is large next to the body.</span></li>
+        <li><i>2</i><span><strong>Large, low-set eyes</strong> with a small nose and mouth.</span></li>
+        <li><i>3</i><span><strong>Chubby cheeks, short limbs</strong> and a soft, round body.</span></li>
+      </ul>
+      <figure class="pp-panel pp-wide" style="margin-inline:0">
+        <svg viewBox="0 0 560 330" role="img" aria-label="Adult proportions next to baby schema proportions" style="width:100%;max-width:720px;height:auto;display:block;margin:0 auto">
+          <g fill="none" stroke="#083F54" stroke-width="3">
+            <ellipse cx="140" cy="150" rx="72" ry="100" fill="#F4F1EC"/>
+            <ellipse cx="114" cy="134" rx="9" ry="6" fill="#083F54"/><ellipse cx="166" cy="134" rx="9" ry="6" fill="#083F54"/>
+            <path d="M98 118 L128 116 M152 116 L182 118" stroke-linecap="round"/>
+            <path d="M140 140 L134 172 L146 172" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M120 200 Q140 208 160 200" stroke-linecap="round"/>
+            <circle cx="420" cy="160" r="100" fill="#FFFFFF"/>
+            <ellipse cx="384" cy="180" rx="17" ry="22" fill="#083F54"/><ellipse cx="456" cy="180" rx="17" ry="22" fill="#083F54"/>
+            <circle cx="378" cy="172" r="6" fill="#fff" stroke="none"/><circle cx="450" cy="172" r="6" fill="#fff" stroke="none"/>
+            <ellipse cx="360" cy="212" rx="18" ry="10" fill="#FFB4A2" stroke="none" opacity=".8"/><ellipse cx="480" cy="212" rx="18" ry="10" fill="#FFB4A2" stroke="none" opacity=".8"/>
+            <path d="M410 214 Q420 222 430 214" stroke-linecap="round"/>
+          </g>
+          <g stroke="#139BC9" stroke-width="1.5" stroke-dasharray="4 4"><line x1="300" y1="160" x2="540" y2="160"/><line x1="40" y1="150" x2="250" y2="150"/></g>
+          <g font-family="Inter,sans-serif" font-size="15" fill="#46636F" text-anchor="middle">
+            <text x="140" y="290" font-weight="600" fill="#083F54">Adult proportions</text>
+            <text x="140" y="312">Eyes on the midline, long face</text>
+            <text x="420" y="290" font-weight="600" fill="#083F54">Baby schema</text>
+            <text x="420" y="312">Eyes below the midline, high forehead</text>
+          </g>
+        </svg>
+      </figure>
+      <p>If I could design with these cues on purpose, I could design the feeling too.</p>
+    </section>
+
+    <!-- ===== 3. Why it works ===== -->
+    <section class="wrap cs-section" aria-labelledby="science">
+      <h2 id="science">Cute changes how people behave</h2>
+      <p>
+        Before drawing anything, I checked whether cute would help with our actual problem:
+        people leaving while they wait. Three findings made the case.
+      </p>
+      <ul class="pp-sci pp-wide">
+        <li><b>We lean in</b><h3>Reward and approach</h3><p>Baby-schema faces activate the brain's reward system. We want to get closer and engage.</p><small>Glocker et al., <a href="https://doi.org/10.1073/pnas.0811620106" rel="noopener" target="_blank">PNAS, 2009</a></small></li>
+        <li><b>We wait longer</b><h3>5 studies, 1,030 people</h3><p>After seeing something cute, people were more patient while waiting. The effect works through feeling socially supported.</p><small>Wang, Jiang and Zhang, "So cute, I could wait", <a href="https://doi.org/10.3389/fpsyg.2024.1380505" rel="noopener" target="_blank">Frontiers in Psychology, 2024</a></small></li>
+        <li><b>We forgive</b><h3>Cute AI assistants</h3><p>A cute look, voice and language style made customers more tolerant when an AI assistant's service failed.</p><small>Lv et al., <a href="https://doi.org/10.1016/j.annals.2020.103114" rel="noopener" target="_blank">Annals of Tourism Research, 2021</a></small></li>
+      </ul>
+      <div class="insight">
+        <b>The fine print</b>
+        The patience effect only showed up under low time pressure, and repeated mistakes
+        still break trust. Cute buys goodwill, not a pass. That became my design rule.
+      </div>
+    </section>
+
+    <!-- ===== 4. Concepts ===== -->
+    <section class="wrap cs-section" aria-labelledby="concepts">
+      <h2 id="concepts">Three bets on one character</h2>
+      <p>
+        Each concept bet on something different: the brand, pure charm, or a mix. I judged
+        them on recognition, warmth, and whether they could sit next to a legal answer
+        without feeling wrong.
+      </p>
+      <div class="pp-panel pp-wide" data-pp-watch>
+        <div class="pp-concepts">
+          <article><div class="pic" id="ppOrb"></div><header><h3>Pearl Orb</h3><span class="pp-tag">Same palette as the logo</span></header><ul><li>The logo comes to life: the pearl in the middle, the ring orbiting, two small pearls as hands</li><li>Recognisable at once, but a little cold</li></ul></article>
+          <article><div class="pic" id="ppShelly"></div><header><h3>Shelly</h3><span class="pp-tag">Wildcard</span></header><ul><li>A warm, squishy clam holding the pearl, literally handing you the answer</li><li>Fun and loveable, but far from the brand</li></ul></article>
+          <article class="pick"><div class="pic" id="ppPalc"></div><header><h3>Pearl Pal</h3><span class="pp-tag">Recommended</span></header><ul><li>A pearl head on a small blue body, with Shelly's feet, hands and warmth</li><li>The best of both</li></ul></article>
+        </div>
+        <div class="pp-why"><b>Why Pearl Pal</b><span>The logo ring becomes its halo</span><span>Head twice the body: the strongest cute cue</span><span>A warm blush keeps it human</span><span>Cuteness can dial down for serious topics</span></div>
+      </div>
+      <div class="insight">
+        <b>The hard call</b>
+        Shelly was the most loveable. I didn't recommend it, because it sits far from the
+        brand and can't stand next to a legal or medical answer.
+      </div>
+    </section>
+
+    <!-- ===== 5. Build ===== -->
+    <section class="wrap cs-section" aria-labelledby="build">
+      <h2 id="build">Every part of Pal is a baby-schema cue</h2>
+      <p>
+        Nothing on Pal is decoration. Each feature maps to one of Lorenz's cues, to the Pearl
+        brand, or to a job it has to do in the chat.
+      </p>
+      <div class="pp-panel pp-wide" data-pp-watch>
+        <div class="pp-anat">
+          <dl class="l">
+            <div><dt>Halo</dt><dd>The Pearl logo ring. It floats, glows, and orbits while Pal thinks</dd></div>
+            <div><dt>Big, low eyes</dt><dd>Navy ink with white highlights, readable at 24 px</dd></div>
+            <div><dt>Warm blush</dt><dd>The only warm colour on Pal. It keeps it human</dd></div>
+            <div><dt>Mitten hands</dt><dd>No fingers, so it never looks uncanny</dd></div>
+          </dl>
+          <div class="c" id="ppBuildPal"></div>
+          <dl>
+            <div><dt>Head 2× the body</dt><dd>The strongest single baby-schema cue</dd></div>
+            <div><dt>Broad forehead</dt><dd>Eyes sit below the midline, as on a baby</dd></div>
+            <div><dt>Chest light</dt><dd>Shows Pearl is online</dd></div>
+            <div><dt>Nub feet</dt><dd>Short, soft and round, borrowed from Shelly</dd></div>
+          </dl>
+        </div>
+        <div class="pp-sw" aria-label="Palette">
+          <span><i style="background:#FFFFFF"></i>Pearl white #FFFFFF</span><span><i style="background:#DEEEF3"></i>Sheen #DEEEF3</span><span><i style="background:#139BC9"></i>Pearl blue #139BC9</span><span><i style="background:#0D6B8F"></i>Deep blue #0D6B8F</span><span><i style="background:#083F54"></i>Ink #083F54</span><span><i style="background:#FFB4A2"></i>Blush #FFB4A2</span>
+        </div>
+        <div class="pp-sizes" id="ppSizes"></div>
+        <p style="font-size:14px;color:#46636F;margin-top:10px">It scales down cleanly: at 24 px only the eyes remain, and two dots are enough to read as a face.</p>
+      </div>
+    </section>
+
+    <!-- ===== 6. Every moment ===== -->
+    <section class="wrap cs-section" aria-labelledby="moments">
+      <h2 id="moments">One face for every moment</h2>
+      <p>
+        I mapped the whole chat, from hello to goodbye, and gave each moment a face: an eye
+        shape, a mouth, a pose and a halo behaviour. All 20 states are live.
+      </p>
+      <div class="pp-panel pp-wide" data-pp-watch><div class="pp-xgrid" id="ppGrid"></div></div>
+
+      <h3>The eyes do most of the talking</h3>
+      <p>So every expression starts with the eyes. Pal has a vocabulary of 14 eye shapes.</p>
+      <div class="pp-panel pp-wide"><div class="pp-eyes" id="ppEyes"></div></div>
+
+      <h3>The twist: a cuteness dial</h3>
+      <p>
+        A happy face on "your dog may need surgery" breaks trust. So Pal reads the topic and
+        tone first, then sets how cute it's allowed to be, from 1 to 5. Serious topics sit at
+        1 or 2: smaller eyes, no blush, no hops. If a stressed user relaxes, the dial rises one
+        step at a time; if the news gets worse, it drops at once. Pick a topic.
+      </p>
+      <div class="pp-panel pp-wide" data-pp-watch>
+        <div class="pp-dial">
+          <div class="pp-topics" id="ppTopics" role="group" aria-label="Question type"></div>
+          <div class="pp-out" aria-live="polite">
+            <div id="ppDialPal"></div>
+            <div><p class="face" id="ppFace"></p><div class="pp-pips" id="ppPips" aria-hidden="true"></div><p class="lvl" id="ppLvl"></p><p id="ppMove" style="font-size:15px;margin-top:8px"></p><p class="say" id="ppSay"></p></div>
+          </div>
+        </div>
+      </div>
+      <div class="insight">
+        <b>Key insight</b>
+        The hardest part of designing a cute character was deciding when it shouldn't be.
+        Wins are scaled too: a solved legal question gets a smile and a nod, and confetti is
+        saved for light topics and payment.
+      </div>
+    </section>
+
+    <!-- ===== 7. Motion and next ===== -->
+    <section class="wrap cs-section" aria-labelledby="motion">
+      <h2 id="motion">Every motion has a number</h2>
+      <p>
+        Pal is small and round, so it moves in short, bouncy steps. Everything is slow and
+        soft by default and speeds up only for real wins. Every timing is specified, so
+        engineering builds exactly what was designed.
+      </p>
+      <div class="pp-panel pp-wide" data-pp-watch>
+        <div class="pp-pay">
+          <div>
+            <p style="font-weight:700;font-size:18px;margin-bottom:12px">Pace guide</p>
+            <div class="pp-bars" id="ppBars"></div>
+            <p style="font-size:13.5px;color:#46636F;margin-top:14px">Pal walks for at most about 1.5 s and stays still during serious answers. With reduced motion on, only the blink and halo glow remain.</p>
+          </div>
+          <div>
+            <p style="font-weight:700;font-size:18px">The payoff: payment done</p>
+            <p style="font-size:14px;color:#46636F;margin-top:4px">About 3 seconds from tap to calm, once per chat. Then Pal shrinks to its avatar so the expert can take over.</p>
+            <div class="pp-paystage" id="ppPay"></div>
+            <ol class="pp-steps" id="ppSteps"></ol>
+            <button class="pp-play" id="ppPlay" type="button">Play payment done</button>
+          </div>
+        </div>
+      </div>
+
+      <h3>Designed and built end to end with AI</h3>
+      <ol class="pp-flow pp-wide">
+        <li><h3>Research</h3><p>Read the science of cuteness and checked it against our wait problem.</p></li>
+        <li><h3>Explore</h3><p>Three character concepts, judged on brand, warmth and seriousness.</p></li>
+        <li><h3>Systemise</h3><p>20 states, 14 eye shapes, a cuteness dial and a motion spec.</p></li>
+        <li><h3>Ship</h3><p>A live coded prototype on a real page, built with Claude and ChatGPT.</p></li>
+      </ol>
+
+      <h3>What's next: prove it moves the 76%</h3>
+      <ul>
+        <li>A/B test on one page: Pal vs no Pal.</li>
+        <li>Measure chat time, drop-off and payment rate.</li>
+        <li>Start where cute fits best: pets and home.</li>
+        <li>Keep cuteness low on legal and medical pages.</li>
+      </ul>
+      <p class="meta">Results will be added here once the test runs.</p>
+      <p>Try the live prototype: <a href="https://pearl-bot-redesign-pal.azurewebsites.net/" rel="noopener" target="_blank">pearl-bot-redesign-pal.azurewebsites.net</a> and <a href="https://pearl-pal.azurewebsites.net/" rel="noopener" target="_blank">pearl-pal.azurewebsites.net</a>.</p>
+
+      <p class="pp-close">The hardest part of designing a cute character was deciding when it shouldn't be.</p>
+    </section>
+
+    <nav class="wrap pager" aria-label="More case studies">
+      <a href="seo-margin.html">
+        <p class="eyebrow">Previous</p>
+        <strong>← SEO contribution margin, doubled</strong>
+      </a>
+      <a href="double-nudge.html">
+        <p class="eyebrow">Next</p>
+        <strong>Ask twice →</strong>
+      </a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>© 2026 Anant Chand</p>
+    <p><a href="mailto:anantchand@gmail.com">Get in touch</a></p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js?v=20261218i" defer></script>
+<script src="../assets/js/pearl-pal.js?v=20261218i" defer></script>
+</body>
+</html>
