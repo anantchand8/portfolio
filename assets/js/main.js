@@ -105,7 +105,7 @@
     (function scheduleFall() {
       var wait = 16000 + Math.random() * 26000;
       setTimeout(function () {
-        meteor(sky,
+        if (!document.hidden) meteor(sky,
           window.innerWidth * (0.15 + Math.random() * 0.6),
           window.innerHeight * (0.05 + Math.random() * 0.35));
         scheduleFall();
@@ -172,6 +172,99 @@
       })();
     }
   }
+
+  /* ---------------------------------------------------------
+     Clicking a project's picture opens the project.
+     --------------------------------------------------------- */
+  document.querySelectorAll(".card, .mini").forEach(function (c) {
+    var link = c.querySelector(".card__title a, h3 a");
+    var vis = c.querySelector(".card__visual, .shot");
+    if (!link || !vis) return;
+    vis.classList.add("is-link");
+    vis.setAttribute("title", "Open: " + link.textContent.trim());
+    vis.addEventListener("click", function (e) {
+      if (e.target.closest("a, button, input, textarea")) return;
+      window.location.href = link.href;
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Slides and mockups pop in, and pop again when tapped.
+     --------------------------------------------------------- */
+  var pops = document.querySelectorAll(".slides li, .cs-section .shot, .gq-stage, .compare__col, .ad-stage, .dk-journey li");
+  if (!calm && pops.length && "IntersectionObserver" in window) {
+    var pio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-popped");
+        pio.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    pops.forEach(function (el) {
+      el.classList.add("popin");
+      pio.observe(el);
+      el.addEventListener("pointerdown", function () {
+        el.classList.remove("is-pressed"); void el.offsetWidth; el.classList.add("is-pressed");
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Sparkler: hover (or tap) a big number and it fizzes.
+     --------------------------------------------------------- */
+  if (!calm) {
+    var sparkColors = ["#FFD27A", "#FFF3C4", "#FF9068", "#7BE3A3", "#8FD0FF"];
+    document.querySelectorAll(".stat-row li").forEach(function (card) {
+      var big = card.querySelector(".stat-row__big") || card;
+      var timer = null;
+      function spark(n) {
+        var cr = card.getBoundingClientRect(), br = big.getBoundingClientRect();
+        for (var i = 0; i < n; i++) {
+          var s = document.createElement("i");
+          s.className = "spark" + (Math.random() < .45 ? " spark--line" : "");
+          var x = br.left - cr.left + Math.random() * Math.min(br.width, 220);
+          var y = br.top - cr.top + br.height * (.25 + Math.random() * .5);
+          var a = Math.random() * Math.PI * 2, d = 24 + Math.random() * 46;
+          s.style.left = x + "px"; s.style.top = y + "px";
+          s.style.setProperty("--dx", (Math.cos(a) * d).toFixed(1) + "px");
+          s.style.setProperty("--dy", (Math.sin(a) * d + 10).toFixed(1) + "px");
+          s.style.setProperty("--r", (a * 57.3 + 90).toFixed(0) + "deg");
+          s.style.setProperty("--c", sparkColors[(Math.random() * sparkColors.length) | 0]);
+          card.appendChild(s);
+          setTimeout(function (el) { el.remove(); }, 800, s);
+        }
+      }
+      card.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "mouse") return;
+        spark(10); clearInterval(timer); timer = setInterval(function () { spark(4); }, 70);
+      });
+      card.addEventListener("pointerleave", function () { clearInterval(timer); timer = null; });
+      card.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") spark(28); });
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Faster page changes: fetch a page as soon as the visitor
+     shows intent (hover or touch), so the click feels instant.
+     --------------------------------------------------------- */
+  (function () {
+    var done = {};
+    var conn = navigator.connection;
+    if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ""))) return;
+    function warm(a) {
+      var url = a.href.split("#")[0];
+      if (done[url] || a.origin !== location.origin || url === location.href.split("#")[0]) return;
+      if (!/\.html$|\/$/.test(a.pathname)) return;
+      done[url] = 1;
+      var l = document.createElement("link"); l.rel = "prefetch"; l.href = url; document.head.appendChild(l);
+    }
+    ["pointerenter", "touchstart", "focusin"].forEach(function (ev) {
+      document.addEventListener(ev, function (e) {
+        var a = e.target && e.target.closest && e.target.closest("a[href]");
+        if (a) warm(a);
+      }, { capture: true, passive: true });
+    });
+  })();
 
   /* ---------------------------------------------------------
      Gentle reveal on scroll.

@@ -1466,3 +1466,86 @@ html[data-text-size="2"] { font-size: 125%; }
   .hero__pills li::after { animation: none; opacity: 0; }
   .card:hover .card__visual, .card:focus-within .card__visual { transform: none; }
 }
+
+/* AI page: compact flow */
+@media (min-width: 46em) { .stat-row--two { grid-template-columns: repeat(2, 1fr); } }
+.flow { list-style: none; counter-reset: flow; padding: 0; margin: var(--s-6) 0 0; display: grid; gap: var(--s-4); }
+@media (min-width: 46em) { .flow { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 70em) { .flow { grid-template-columns: repeat(4, 1fr); } }
+.flow li { counter-increment: flow; margin: 0; padding: var(--s-5); border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--paper-sunk); }
+.flow li::before { content: "0" counter(flow); display: block; font-size: var(--t-xs); letter-spacing: .1em; color: var(--aurora); margin-bottom: var(--s-3); }
+.flow h3 { font-size: var(--t-md); margin-bottom: var(--s-2); }
+.flow p { margin: 0; font-size: var(--t-sm); color: var(--ink-2); }
+
+/* More work: big thumbnails, text beside */
+.mini-grid { grid-template-columns: 1fr !important; gap: clamp(3rem, 6vw, 5.5rem) !important; margin-top: var(--s-6); }
+.mini { border-top: 0; padding-top: 0; display: grid; gap: var(--s-5); align-items: center; }
+@media (min-width: 52em) { .mini { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); } }
+.mini .shot { margin: 0; }
+.mini .shot__frame { aspect-ratio: 16 / 10; min-height: 0; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.mini .shot__frame img { width: 100%; height: 100%; object-fit: cover; }
+@media (hover: hover) { .mini:hover .shot__frame { transform: scale(1.02); } }
+.mini h3 { font-size: var(--t-xl); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: var(--s-3); }
+.mini__body p { font-size: var(--t-base, 1rem); line-height: 1.6; max-width: 44ch; }
+.mini__body .meta { font-size: var(--t-sm); margin-top: var(--s-3); }
+.must-view { display: inline-flex; align-items: center; gap: .4rem; margin: 0 0 var(--s-3) !important; padding: .3rem .75rem; border-radius: 999px; font-size: var(--t-xs) !important; font-weight: 600; letter-spacing: .04em; color: #1a1406 !important; background: linear-gradient(135deg, #F3DF8A, #E7D27C 55%, #CDB45A); box-shadow: 0 0 0 1px rgba(231,210,124,.4), 0 0 18px rgba(231,210,124,.35); animation: must-glow 3.6s ease-in-out infinite; }
+@keyframes must-glow { 0%,100% { box-shadow: 0 0 0 1px rgba(231,210,124,.4), 0 0 10px rgba(231,210,124,.2); } 50% { box-shadow: 0 0 0 1px rgba(231,210,124,.6), 0 0 22px rgba(231,210,124,.5); } }
+@media (prefers-reduced-motion: reduce) { .must-view { animation: none; } .mini:hover .shot__frame { transform: none; } }
+
+/* About: teams */
+.teams { display: grid; gap: var(--s-5); margin-top: var(--s-5); }
+@media (min-width: 52em) { .teams { grid-template-columns: 1.4fr 1fr 1fr; } }
+.teams h3 { font-size: var(--t-sm); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: var(--s-3); font-weight: 600; }
+.pill-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.pill-list li { margin: 0; padding: .4rem .85rem; border: 1px solid var(--rule-strong); border-radius: 999px; font-size: var(--t-xs); color: var(--ink-2); background: rgba(255,255,255,.03); }
+.stat-row__big small { font-size: .5em; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+.cs-section > .mini-grid, .cs-section > .flow, .cs-section > .teams, .cs-section > .venture { max-width: none; }
+.mini .shot__frame { background: var(--paper-sunk); }
+
+/* Home cards: short line + highlight pills; pictures open the project */
+.card__outcome { font-size: var(--t-base, 1rem); margin-bottom: var(--s-4); max-width: 36ch; }
+.card__pills { gap: .5rem !important; }
+.card__pills li { padding: .35rem .8rem; border-radius: 999px; border: 1px solid var(--rule-strong); background: rgba(255,255,255,.03); color: var(--ink-2); font-size: var(--t-xs); }
+.is-link { cursor: pointer; }
+
+/* More work: every case study reads from the same top line */
+.mini { align-items: start !important; border-top: 1px solid var(--rule) !important; padding-top: var(--s-6) !important; }
+.mini-grid { gap: var(--s-7) !important; }
+.mini__body { padding-top: .25rem; }
+.mini__body > :first-child { margin-top: 0; }
+.mini__body h3 { margin-top: 0; }
+
+/* Home: card text starts on the same line as its picture */
+.card { align-items: start; }
+.card__body { padding-top: .2rem; }
+
+/* Pop: slides and mockups spring in, and react when touched */
+.popin { opacity: 0; transform: translateY(18px) scale(.94); transition: opacity .5s ease, transform .7s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease; }
+.popin.is-popped { opacity: 1; transform: none; }
+@media (hover: hover) { .popin.is-popped:hover { transform: translateY(-4px) scale(1.015); } }
+.popin.is-pressed { animation: pop-press .45s cubic-bezier(.34,1.56,.64,1); }
+@keyframes pop-press { 0% { transform: scale(1); } 35% { transform: scale(.97); } 70% { transform: scale(1.03); } 100% { transform: scale(1); } }
+
+/* Sparkler on stat cards */
+.stat-row li { position: relative; overflow: visible; }
+.spark { position: absolute; width: 4px; height: 4px; border-radius: 50%; pointer-events: none; z-index: 3;
+  background: var(--c, #FFD27A); box-shadow: 0 0 6px 1px var(--c, #FFD27A);
+  animation: spark .75s cubic-bezier(.2,.7,.3,1) forwards; }
+.spark--line { width: 2px; height: 10px; border-radius: 2px; transform-origin: center; }
+@keyframes spark { 0% { opacity: 1; transform: translate(0,0) rotate(var(--r,0deg)) scale(1); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r,0deg)) scale(.3); } }
+@media (prefers-reduced-motion: reduce) { .popin { opacity: 1; transform: none; transition: none; } .spark { display: none; } }
+
+/* Performance: pictures keep the exact layout of the images inside them */
+picture { display: contents; }
+picture > source { display: none; }
+
+/* Bigger tap targets on touch screens */
+@media (pointer: coarse) {
+  .wordmark { display: inline-flex; align-items: center; min-height: 44px; }
+  .ts__btn { min-height: 40px; }
+}
+
+/* Smooth page-to-page transitions where the browser supports them */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
