@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two faces, one page: the GQA mobile redesign — Anant Chand</title>
+<meta name="description" content="More than 25 million answer pages were wearing two different designs. How a co-design session with engineers, a competitive audit and a comparative user test turned them into one JustAnswer page.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Two faces, one page — Anant Chand">
+<meta property="og:description" content="25M+ answer pages, two designs, one redesign.">
+<meta property="og:image" content="../assets/img/gqa/cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0B0E">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261219d">
+<link rel="stylesheet" href="../assets/css/gqa.css?v=20261219d">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="../index.html">Anant Chand</a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../more-work.html">More work</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../ai.html"><span class="nav-l">How I work with AI</span><span class="nav-s">AI process</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="gq">
+  <article>
+
+    <header class="wrap cs-header">
+      <p class="eyebrow">Case study — Pearl · SEO · Q2 2023</p>
+      <h1>Two faces, one page</h1>
+      <p class="cs-header__outcome">
+        More than 25 million answer pages were wearing two different designs. This is how
+        we merged them into one, and the afternoon a room of engineers handed design the pen back.
+      </p>
+
+      <dl class="facts">
+        <div><dt>My role</dt><dd>Product designer on the mobile redesign, inside the design team</dd></div>
+        <div><dt>Worked with</dt><dd>15–20 engineers, product managers, senior leads, SEO</dd></div>
+        <div><dt>When</dt><dd>Q2 2023</dd></div>
+        <div><dt>Platform</dt><dd>Mobile web first, then desktop</dd></div>
+      </dl>
+    </header>
+
+    <div class="wrap gq-cover reveal">
+      <picture><source type="image/avif" srcset="../assets/img/gqa/cover-800.avif 800w, ../assets/img/gqa/cover.avif 1800w" sizes="(max-width: 52em) 100vw, 60vw"><img srcset="../assets/img/gqa/cover-800.webp 800w, ../assets/img/gqa/cover.webp 1800w" sizes="(max-width: 52em) 100vw, 60vw" decoding="async" fetchpriority="high" src="../assets/img/gqa/cover.webp" width="2400" height="1500" alt="Three phones side by side: the old answer page, the redesigned single page in the middle, and the newer answer page."></picture>
+    </div>
+
+    <div class="wrap">
+      <ul class="stat-row">
+        <li><p class="stat-row__big">25M+</p><p>Question-and-answer pages that carry this design</p></li>
+        <li><p class="stat-row__big">2 → 1</p><p>Competing page designs, merged into one JustAnswer page</p></li>
+        <li><p class="stat-row__big">8 rounds</p><p>From lo-fi wireframes to the final design, reviewed at every step</p></li>
+      </ul>
+    </div>
+
+    <!-- 1. Problem -->
+    <section class="wrap cs-section" aria-labelledby="problem">
+      <p class="gq-kicker">01 · The problem</p>
+      <h2 id="problem">One brand, two front doors</h2>
+      <p>
+        GQA pages are where most people meet JustAnswer for the first time: a search, a click,
+        an answer page. We had two kinds. The <b>Old GQA</b> still wore the legacy colours of a
+        design that was close to fifteen years old: tired gradients, crowded blocks and very
+        little of the UX basics. The <b>New UI</b> had been tested in years earlier and slowly
+        became normal, but it had design problems of its own.
+      </p>
+      <p>
+        Neither followed the design system. And on both, the SEO blocks at the top pushed the
+        thing people came for, the answer, below the fold.
+      </p>
+
+      <div class="gq-stage gq-duo">
+        <figure>
+          <p class="gq-tag">Old GQA</p>
+          <div class="gq-phone" tabindex="0" aria-label="Old GQA page, scroll inside to see all of it">
+            <picture><source type="image/avif" srcset="../assets/img/gqa/old-gqa.avif"><img decoding="async" src="../assets/img/gqa/old-gqa.webp" width="387" height="8469" loading="lazy" alt="The old answer page on mobile: legacy JustAnswer colours, an orange Ask Your Own Question bar, dense expert and customer replies, and long blocks of marketing and links below."></picture>
+          </div>
+          <figcaption>Legacy colours, dense type, no clear path to the answer.</figcaption>
+        </figure>
+        <figure>
+          <p class="gq-tag">New UI</p>
+          <div class="gq-phone" tabindex="0" aria-label="New UI page, scroll inside to see all of it">
+            <picture><source type="image/avif" srcset="../assets/img/gqa/new-ui.avif"><img decoding="async" src="../assets/img/gqa/new-ui.webp" width="390" height="11302" loading="lazy" alt="The newer answer page on mobile: a huge question title, a long assistant chat transcript, and the answer far below."></picture>
+          </div>
+          <figcaption>Cleaner, but off-system, and the answer sits pages below the title.</figcaption>
+        </figure>
+      </div>
+      <p class="gq-hint">Scroll inside each phone to see the full page.</p>
+    </section>
+
+    <!-- 2. The session -->
+    <section class="wrap cs-section" aria-labelledby="pen">
+      <p class="gq-kicker">02 · The turning point</p>
+      <h2 id="pen">The day we handed engineers the pen</h2>
+      <p>
+        Engineers had a regular activity called <b>Customer Experience Day</b>: a day to troubleshoot the
+        site together. This time we invited designers and developers into the same room and
+        asked one plain question: what is wrong with these pages?
+      </p>
+
+      <ol class="gq-beats">
+        <li>
+          <span class="gq-beats__who">Engineering</span>
+          <p>“It looks fine. Change a few things and ship it.”</p>
+        </li>
+        <li>
+          <span class="gq-beats__who">Design</span>
+          <p>We disagreed. People were confused, and a fifteen-year-old design needed more than a touch-up.</p>
+        </li>
+        <li>
+          <span class="gq-beats__who">Engineering</span>
+          <p>Our redesign would take six months to build. Their counter-offer: go lean, and rebuild the page from components we already had.</p>
+        </li>
+        <li>
+          <span class="gq-beats__who">Design</span>
+          <p>“Fine. You direct, we drive.” With the PM in the room, engineers told us where everything goes, and we moved it in Figma exactly as asked.</p>
+        </li>
+      </ol>
+
+      <div class="gq-moves">
+        <p class="gq-moves__title">What the room asked for</p>
+        <ul>
+          <li>Put this component at the top</li>
+          <li>Move Pearl to the right</li>
+          <li>The picture goes here</li>
+          <li>Bring the trust block up from the bottom</li>
+        </ul>
+      </div>
+
+      <p>
+        When the page came together, the room went quiet. Then four or five of the senior leads,
+        out of fifteen to twenty engineers, said it out loud: this doesn’t look like good design.
+        Nobody had to argue after that. The redesign came back to the design team, with the room’s
+        blessing.
+      </p>
+
+      <aside class="gq-term">
+        <p class="gq-term__label">What this is called</p>
+        <p>
+          In Lean UX this is a <b>design studio</b>, sometimes called a <b>design charrette</b>: a
+          co-design session where a cross-functional team designs together. We ran it in reverse,
+          with designers as the hands and engineers as the directors. Its known trap is
+          <b>design by committee</b>, and that is exactly what the room got to see for itself.
+        </p>
+      </aside>
+
+      <div class="insight">
+        <b>Key insight</b>
+        The fastest way to settle a design argument is to hand the other side the pen, then let
+        the room judge the result.
+      </div>
+    </section>
+
+    <!-- 3. Research -->
+    <section class="wrap cs-section" aria-labelledby="research">
+      <p class="gq-kicker">03 · Back to the evidence</p>
+      <h2 id="research">What the best answer sites do</h2>
+      <p>
+        With the pen back, we went wide before going deep. We audited the places people go for
+        answers — Quora, Stack Exchange, Reddit, Answers.com, Ask.com, Experts Exchange,
+        Healthline, HealthTap, Patient.info and ChatGPT — to find the gaps between how they earn
+        trust and how we did.
+      </p>
+      <div class="gq-pair">
+        <figure class="gq-stage gq-stage--soft">
+          <picture><source type="image/avif" srcset="../assets/img/gqa/research-wall.avif"><img decoding="async" src="../assets/img/gqa/research-wall.webp" width="1096" height="860" loading="lazy" alt="A wall of competitor screenshots on mobile: Quora, ask.com, a forum thread and other answer sites."></picture>
+          <figcaption>Part of the competitive audit wall.</figcaption>
+        </figure>
+        <figure class="gq-stage gq-stage--soft">
+          <picture><source type="image/avif" srcset="../assets/img/gqa/lofi.avif"><img decoding="async" src="../assets/img/gqa/lofi.webp" width="1260" height="1320" loading="lazy" alt="Annotated lo-fi wireframe of the answer page, with notes for an AI search bar, a prominent recommended answer, text to speech, collapsible sections, related questions, meet our experts, user feedback and a subscription block."></picture>
+          <figcaption>Round one: a lo-fi page where every block carries a hypothesis.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. Hypothesis -->
+    <section class="wrap cs-section" aria-labelledby="hypo">
+      <p class="gq-kicker">04 · The bet</p>
+      <h2 id="hypo">Trust is a layout problem</h2>
+      <blockquote class="gq-quote">
+        If every trust signal sits together at the top, the reader’s brain does the maths before
+        they do: this site is real, this expert is real, I can stay.
+      </blockquote>
+      <p>
+        So the top of the page became one block of proof: the question, its rating, the date,
+        the read time, then the expert’s name, photo, title and satisfied customers. Our
+        hypothesis was that this cluster would build trust in a glance, and that trust would keep
+        people on the page.
+      </p>
+      <figure class="gq-stage gq-detail">
+        <picture><source type="image/avif" srcset="../assets/img/gqa/detail-top.avif"><img decoding="async" src="../assets/img/gqa/detail-top.webp" width="800" height="960" loading="lazy" alt="Close-up of the top of the redesigned page: Ask GPT and Ask BMW expert tabs, a question box, the question title, rating 4.0, date, 5 min read, and the expert Chris with photo, title and satisfied customers, with a Jump to answer link."></picture>
+      </figure>
+    </section>
+
+    <!-- 5. Tour -->
+    <section class="wrap cs-section" aria-labelledby="tour">
+      <p class="gq-kicker">05 · The design</p>
+      <h2 id="tour">The page, top to bottom</h2>
+      <p>Scroll the phone to walk the page. Every block has one job.</p>
+
+      <div class="gq-tour">
+        <div class="gq-tour__phone">
+          <div class="gq-stage">
+            <div class="gq-phone gq-phone--tall" tabindex="0" aria-label="Final redesigned page, scroll inside to see all of it">
+              <picture><source type="image/avif" srcset="../assets/img/gqa/final-mobile.avif"><img decoding="async" src="../assets/img/gqa/final-mobile.webp" width="390" height="4062" loading="lazy" alt="The final redesigned answer page on mobile, from the header and Ask GPT or Ask an expert tabs down to the footer."></picture>
+            </div>
+          </div>
+        </div>
+        <ol class="gq-steps">
+          <li><h3>Reading progress</h3><p>People read these pages. A thin bar at the very top shows how far they have come.</p></li>
+          <li><h3>Two doors, right away</h3><p>A fixed header, then <em>Ask GPT</em> and <em>Ask an expert</em> side by side, for anyone who needs help now.</p></li>
+          <li><h3>The trust block</h3><p>Question, rating, date and read time, then the expert who answered, all in one glance.</p></li>
+          <li><h3>Jump to answer</h3><p>The SEO content stays for search, but it collapses, and one tap takes the reader straight to the answer.</p></li>
+          <li><h3>Listen to this conversation</h3><p>Read-aloud for people on the move. Nothing like it existed on the old pages.</p></li>
+          <li><h3>Helpful or not</h3><p>A quick vote under the answer, so every page tells us how it is doing.</p></li>
+          <li><h3>Related questions</h3><p>They barely showed before. Now they are matched by machine learning, so a reader with one question finds the next.</p></li>
+          <li><h3>What customers say</h3><p>Real reviews, placed after the answer, when the reader is deciding whether to trust us.</p></li>
+          <li><h3>Meet the expert, again</h3><p>A second look at the verified expert, with a box to ask them directly, for readers who scrolled all the way.</p></li>
+          <li><h3>How it works, then stay in touch</h3><p>Three steps that explain the service, and a newsletter sign-up to close.</p></li>
+        </ol>
+      </div>
+
+      <figure class="gq-stage gq-state">
+        <div class="gq-phone" tabindex="0" aria-label="Expert chat opened over the page">
+          <img decoding="async" src="../assets/img/gqa/final-pearl.webp" width="390" height="4062" loading="lazy" alt="The redesigned page with the expert chat open on top: Chris, Verified Mechanic, a question box and a Start chat button.">
+        </div>
+        <figcaption>
+          <b>The chat state.</b> Tapping an ask button opens the expert chat over the page,
+          with the expert’s face, rating and a single next step.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 6. Design language -->
+    <section class="wrap cs-section" aria-labelledby="language">
+      <p class="gq-kicker">06 · The harder problem</p>
+      <h2 id="language">Not a new baby: a JustAnswer page</h2>
+      <p>
+        Merging two UIs raised a new question: what sits between them? The answer couldn’t look
+        like a brand-new product. It had to look like JustAnswer, the design language people
+        already knew. So we tuned colour saturation, type and components until the page felt
+        like family, not a stranger.
+      </p>
+      <div class="gq-pair gq-pair--wide">
+        <figure class="gq-stage gq-stage--soft">
+          <picture><source type="image/avif" srcset="../assets/img/gqa/explore.avif"><img decoding="async" src="../assets/img/gqa/explore.webp" width="505" height="1180" loading="lazy" alt="Component explorations: search bar variants, an expert chat panel, share icon sets, Jump to answer variants and question title treatments."></picture>
+          <figcaption>Component explorations: search, chat, sharing, Jump to answer, titles.</figcaption>
+        </figure>
+        <div>
+          <p class="gq-moves__title">Eight rounds to final</p>
+          <ol class="gq-rounds">
+            <li>R1 Lo-fi</li><li>R1 Hi-fi</li><li>R2</li><li>R2.1</li><li>R3</li><li>R4</li><li>R5</li><li class="is-final">Final</li>
+          </ol>
+          <p class="meta">Every round went back to product managers, engineers and senior leads before the next one started.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Testing -->
+    <section class="wrap cs-section" aria-labelledby="test">
+      <p class="gq-kicker">07 · The test</p>
+      <h2 id="test">Showing people the before and the after</h2>
+      <p>
+        We ran an unmoderated, comparative usability test on UserTesting.com with men and women
+        in California, Texas, New York and Canada. Each tester saw an existing page first, then
+        the redesign, and answered the same questions: first impressions, standout features,
+        difficulties, the read-aloud feature, and which one they preferred and why.
+      </p>
+      <ul class="gq-scen">
+        <li><b>Scenario 1</b> A pet problem: New UI vs the redesign</li>
+        <li><b>Scenario 2</b> A car problem: Old UI vs the redesign</li>
+      </ul>
+
+      <div class="gq-voices">
+        <div class="gq-voices__col">
+          <p class="gq-voices__title">On the existing pages</p>
+          <ul>
+            <li>“Windows 99-ish design”</li>
+            <li>“The design is chunky”</li>
+            <li>“Like a college intern did it”</li>
+            <li>“Looks cluttered”</li>
+            <li>Confused by the expert assistant chat</li>
+            <li>Hard to move between sections</li>
+          </ul>
+        </div>
+        <div class="gq-voices__col gq-voices__col--new">
+          <p class="gq-voices__title">On the redesign</p>
+          <ul>
+            <li>“Easy to read”</li>
+            <li>“Easy to listen to while driving”</li>
+            <li>“Flows better, more digestible”</li>
+            <li>“Layout is better”</li>
+            <li>“Related questions are a great option”</li>
+            <li>“Looks modern, less cluttered”</li>
+          </ul>
+        </div>
+      </div>
+      <p class="meta">From the test notes, participants aged 35 to 43. Quotes are as noted during the sessions.</p>
+
+      <div class="insight">
+        <b>What still needed work</b>
+        Testers still mixed up the AI assistant and the human expert, and heatmaps showed taps on
+        elements that gave no response. Both went straight into the next round: clearer labels for
+        AI versus expert, and no dead elements.
+      </div>
+
+      <div class="gq-pair">
+        <figure class="gq-stage gq-stage--soft gq-doc">
+          <picture><source type="image/avif" srcset="../assets/img/gqa/test-plan.avif"><img decoding="async" src="../assets/img/gqa/test-plan.webp" width="1400" height="2310" loading="lazy" alt="The test plan: purpose, goal, audience, method, script and questions for both scenarios."></picture>
+          <figcaption>The test plan and script.</figcaption>
+        </figure>
+        <figure class="gq-stage gq-stage--soft gq-doc">
+          <picture><source type="image/avif" srcset="../assets/img/gqa/heatmap.avif"><img decoding="async" src="../assets/img/gqa/heatmap.webp" width="1400" height="2670" loading="lazy" alt="Heatmap insights: users clicked the chat box most, and also clicked the text box and expert help item without any response, suggesting confusion."></picture>
+          <figcaption>Heatmap insights that shaped the next round.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 8. Learnings -->
+    <section class="wrap cs-section" aria-labelledby="learn">
+      <p class="gq-kicker">08 · What I took away</p>
+      <h2 id="learn">Three things I still use</h2>
+      <ul class="gq-learn">
+        <li><h3>Let people feel the problem</h3><p>A deck explains. A session where the room builds the answer itself convinces.</p></li>
+        <li><h3>Lean is not the same as reuse</h3><p>Lean means learning fast. It doesn’t mean shipping whatever is already built.</p></li>
+        <li><h3>Trust is placement</h3><p>Where the proof sits on the page matters as much as the proof itself.</p></li>
+      </ul>
+    </section>
+
+    <nav class="wrap pager" aria-label="More case studies">
+      <a href="../index.html#work">
+        <p class="eyebrow">Back</p>
+        <strong>All work</strong>
+      </a>
+      <a href="seo-margin.html">
+        <p class="eyebrow">Next case study</p>
+        <strong>SEO contribution margin, doubled →</strong>
+      </a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>© 2026 Anant Chand</p>
+    <p><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=anantchand@gmail.com" target="_blank" rel="noopener">Get in touch</a></p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js?v=20261219d" defer></script>
+</body>
+</html>
