@@ -279,3 +279,18 @@ worse than no link.
 ### Before publishing
 Blur or replace real customer data, internal tool names, partner names and any
 unapproved experiment numbers in every screenshot.
+
+## Performance setup (Dec 2026)
+
+- **Images:** every picture has a WebP and, where it saves space, an AVIF copy (`name.avif`).
+  Big images also have an 800px version (`name-800.webp` / `name-800.avif`) for phones.
+  Pages use `<picture>`, so browsers pick the lightest file they support.
+  When you add a new image, a plain `<img src="....webp">` still works; the AVIF copy is optional.
+- **Minifying happens on Vercel, not in your files.** `vercel.json` tells Vercel to run
+  `npm run build` (`tools/build.mjs`), which copies the site into `dist/` and minifies HTML, CSS and JS.
+  Your files stay readable, so you (or Claude) can keep editing them normally.
+- **Caching:** `vercel.json` sets caching for `/assets` (1 day, refreshed in the background).
+  When you change a CSS or JS file, bump the `?v=` number in the HTML so visitors get the new file.
+- **Faster page changes:** links are fetched when you hover or touch them, and Chrome prerenders
+  them (`speculationrules`). Supported browsers fade smoothly between pages.
+- To preview locally exactly what Vercel serves: `npm install`, then `npm run build`, then open `dist/`.
