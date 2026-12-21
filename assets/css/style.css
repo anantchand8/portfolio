@@ -1568,3 +1568,96 @@ picture > source { display: none; }
 .fulllist[open] .fulllist__hide { display: inline; }
 .fulllist[open] summary > span:first-child { display: none; }
 .worklist td:nth-child(2) { min-width: 0; }
+
+/* ---- Home only: the GQA card, live ---------------------------- */
+.gqt {
+  container-type: inline-size;
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+  border-radius: var(--radius-lg); border: 1px solid var(--rule);
+  background: radial-gradient(circle at 20% 15%, #fff 0, #E4F1FC 40%, #C6E1FA 100%);
+  font-family: Helvetica, Arial, sans-serif;
+}
+.gqt::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#93C2EC 1.6px, transparent 2px); background-size: 1.9cqw 1.9cqw; opacity: .5; }
+.gqt__blob { position: absolute; border-radius: 50%; }
+.gqt__blob--a { width: 35cqw; height: 35cqw; background: #B3D9FB; left: -11cqw; bottom: -16cqw; }
+.gqt__blob--b { width: 21cqw; height: 21cqw; background: #D7EBFD; right: -5cqw; top: -7.5cqw; }
+.gqt__bub { position: absolute; width: 12cqw; height: 8.75cqw; border-radius: 2.75cqw; background: #3FA2EE; opacity: .16; right: 9.4cqw; bottom: 9.4cqw; }
+.gqt__phone {
+  position: absolute; left: 50%; top: 9.4cqw; width: 35cqw;
+  padding: .94cqw; background: #0c0e11; border-radius: 3.9cqw;
+  box-shadow: 0 3.75cqw 6.25cqw rgba(0,0,0,.4), inset 0 0 0 2px #2f343b;
+  transform: translateX(-50%) rotate(-3deg);
+  animation: gqt-sway 7s ease-in-out infinite;
+}
+.gqt__scr { position: relative; border-radius: 3cqw; overflow: hidden; background: #fff; height: 60cqw; }
+.gqt__scr::before { content: ""; position: absolute; top: .9cqw; left: 50%; transform: translateX(-50%); width: 30%; height: 1.9cqw; border-radius: 1.25cqw; background: #0c0e11; z-index: 2; }
+.gqt__scr img { display: block; width: 100%; height: auto; }
+/* Ask GPT, lifted off the screen. It sits exactly over the tab in the screenshot. */
+.gqt__gpt {
+  position: absolute; margin: 0; z-index: 3;
+  left: calc(.94cqw + 2.04cqw); top: calc(.94cqw + 13.42cqw);
+  width: 14.1cqw; height: 4.08cqw;
+  display: grid; place-content: center;
+  background: #EAF5FD; color: #0E3A5C; font-weight: 700; font-size: 1.3cqw;
+  border-radius: .9cqw .9cqw 0 0;
+  transform-origin: 50% 60%;
+  animation: gqt-pop 5s cubic-bezier(.34,1.56,.64,1) infinite;
+}
+.gqt__chip {
+  position: absolute; margin: 0; z-index: 4;
+  padding: .875cqw 1.375cqw; border-radius: 1.1cqw 1.1cqw 1.1cqw .4cqw;
+  background: #fff; color: #10233A; font-weight: 700; font-size: 1.5cqw;
+  box-shadow: 0 1.25cqw 2.5cqw rgba(16,35,58,.18);
+  animation: gqt-float 6s ease-in-out infinite;
+}
+.gqt__chip--rated { left: 10.6cqw; top: 18.75cqw; }
+.gqt__chip--ask { right: 9.4cqw; top: 26.9cqw; background: #3FA2EE; color: #fff; animation-duration: 7s; animation-delay: -2.5s; }
+
+@keyframes gqt-sway {
+  0%, 100% { transform: translateX(-50%) rotate(-3deg) translateY(0); }
+  50%      { transform: translateX(-50%) rotate(-1.6deg) translateY(-.9cqw); }
+}
+@keyframes gqt-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-1.1cqw); }
+}
+@keyframes gqt-pop {
+  0%, 18%, 92%, 100% { transform: none; background: #EAF5FD; color: #0E3A5C; box-shadow: none; border-radius: .9cqw .9cqw 0 0; }
+  30%, 78% {
+    transform: translate(-2.4cqw, -1.6cqw) scale(1.32);
+    background: #fff; color: #0B6FC2; border-radius: 1cqw;
+    box-shadow: 0 0 0 .3cqw #3FA2EE, 0 0 2.4cqw .4cqw rgba(63,162,238,.65), 0 1.6cqw 3cqw rgba(16,35,58,.35);
+  }
+}
+
+/* ---- Home only: Ask twice, the nudge pops out of the phone ---- */
+.mock--live .phone, .mock--live .mock--phone { overflow: visible; }
+.mock--live .ja { border-radius: 18px; }
+.mock--live .mock--phone:last-child .nb {
+  transform-origin: 30% 50%;
+  animation: nb-pop 5s cubic-bezier(.34,1.56,.64,1) infinite;
+}
+@keyframes nb-pop {
+  0%, 16%, 94%, 100% { transform: none; }
+  28%, 80% { transform: translate(5cqw, -3cqw) scale(1.14); }
+  54% { transform: translate(5cqw, -4.6cqw) scale(1.14); }
+}
+.mock--live .mock--phone:last-child .nb__msg { animation: nb-glow 5s ease-in-out infinite; }
+@keyframes nb-glow {
+  0%, 16%, 94%, 100% { box-shadow: 0 2cqw 5cqw -2cqw rgba(0,0,0,.45); }
+  28%, 80% { box-shadow: 0 0 0 .8cqw rgba(255,255,255,.9), 0 0 6cqw 1.4cqw rgba(91,166,196,.8), 0 4cqw 8cqw -2cqw rgba(0,0,0,.6); }
+}
+
+/* Project hover: flat images zoom inside their frame too */
+.card .shot__frame img { transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) {
+  .card:hover .shot__frame img, .card:focus-within .shot__frame img { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gqt__phone, .gqt__gpt, .gqt__chip, .mock--live .nb, .mock--live .nb__msg { animation: none; }
+  .card:hover .shot__frame img { transform: none; }
+}
+.stat-row li { transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+@media (hover: hover) { .stat-row li:hover { transform: scale(1.045); } }
+@media (prefers-reduced-motion: reduce) { .stat-row li:hover { transform: none; } }
