@@ -1661,3 +1661,21 @@ picture > source { display: none; }
 .stat-row li { transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
 @media (hover: hover) { .stat-row li:hover { transform: scale(1.045); } }
 @media (prefers-reduced-motion: reduce) { .stat-row li:hover { transform: none; } }
+
+/* Hero: "7 years" tilts and pops */
+.hl-years {
+  display: inline-block; position: relative;
+  padding: 0 .35em; margin: 0 .05em;
+  color: #10233A; font-weight: 800;
+  background: linear-gradient(120deg, #FFE08A, #FFC24D);
+  border-radius: .3em;
+  transform: rotate(-3deg);
+  box-shadow: 0 .25em .8em -.2em rgba(255, 194, 77, .55);
+  animation: hl-pop 3.6s cubic-bezier(.34,1.56,.64,1) infinite;
+}
+@keyframes hl-pop {
+  0%, 70%, 100% { transform: rotate(-3deg) scale(1); }
+  80%           { transform: rotate(-4.5deg) scale(1.12); }
+  90%           { transform: rotate(-2.5deg) scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) { .hl-years { animation: none; } }
