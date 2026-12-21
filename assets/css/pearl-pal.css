@@ -1,5 +1,5 @@
 /* =========================================================
-   Pearl Pal — the character and the case study exhibits.
+   Pearl Pal - the character and the case study exhibits.
    Pal is drawn in em: 1em = one unit of its 570 x 551 drawing,
    so one font-size sets its whole size.
    ========================================================= */
@@ -180,3 +180,16 @@
 .pp-flow h3{margin:0 0 var(--s-2)!important;font-size:var(--t-md)}
 .pp-flow p{color:var(--ink-2);font-size:var(--t-sm);margin:0}
 .pp-close{font-size:var(--t-xl);font-weight:600;letter-spacing:-.02em;line-height:1.2;max-width:24ch;margin-top:var(--s-7)!important;color:var(--ink)}
+
+/* Home card: Pal in dark mode */
+.pp-cardvis{background:radial-gradient(ellipse at 50% 62%,#1E4F63 0%,#0F2A38 42%,#070F17 100%);border:1px solid var(--rule)}
+.pp-cardvis::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.75;
+  background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 72%,#cfe8ff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 84% 64%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 66% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 92% 86%,#cfe8ff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 8% 52%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 40% 8%,#cfe8ff 50%,transparent 51%),radial-gradient(1px 1px at 74% 40%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 20% 90%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 56% 92%,#cfe8ff 50%,transparent 51%);
+  animation:pp-twinkle 4s ease-in-out infinite alternate}
+.pp-cardvis::after{content:"";position:absolute;left:50%;top:58%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(120,214,240,.35),transparent 65%);pointer-events:none}
+.pp-cardvis > *{position:relative;z-index:1}
+.pp-cardvis .pp-bub{position:absolute;left:auto;right:5%;top:8%;bottom:auto;border-radius:14px 14px 4px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.pp-cardvis .pp-badge{position:absolute;right:auto;left:4%;top:auto;bottom:6%;color:#BFF0FF;background:rgba(255,255,255,.08);border:1px solid rgba(191,240,255,.35)}
+.pp-cardvis .pp-badge::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#7BE3A3;margin-right:6px;vertical-align:1px;box-shadow:0 0 8px #7BE3A3}
+@keyframes pp-twinkle{from{opacity:.45}to{opacity:.9}}
+@media (prefers-reduced-motion: reduce){.pp-cardvis::before{animation:none}}

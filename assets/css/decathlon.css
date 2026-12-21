@@ -1,4 +1,4 @@
-/* Decathlon lockdown story — Decathlon blue, scroll-driven scenes */
+/* Decathlon lockdown story - Decathlon blue, scroll-driven scenes */
 .dk { --dk: #0082C3; --dk-deep: #005F92; --dk-sky: #E3F2FB; }
 .dk .stat-row li .stat-row__big { color: #3DA9E8 !important; }
 .dk-kicker { font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase; color: #3DA9E8; font-weight: 600; margin: 0 0 var(--s-3) !important; }

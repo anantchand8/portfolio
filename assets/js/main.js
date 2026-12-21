@@ -82,7 +82,7 @@
 
   /* ---------------------------------------------------------
      Shooting stars. A bright head with a tail that trails
-     behind it along the line it travels — not a blob.
+     behind it along the line it travels - not a blob.
      --------------------------------------------------------- */
   function meteor(container, x, y, opts) {
     opts = opts || {};

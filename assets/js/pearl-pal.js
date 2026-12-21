@@ -1,4 +1,4 @@
-/* Pearl Pal — draws the live character and runs the case study's interactive parts.
+/* Pearl Pal - draws the live character and runs the case study's interactive parts.
    Every part checks that its element exists, so the same file serves the homepage card
    and the case study page. */
 (function () {
