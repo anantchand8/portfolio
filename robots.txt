@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /work/pearl-conversational-ai.html
+Sitemap: https://portfolio-nu-sooty-73.vercel.app/sitemap.xml
