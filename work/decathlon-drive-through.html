@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Selling sport through a locked door: Decathlon in lockdown — Anant Chand</title>
+<title>How I created UI during COVID: Decathlon in lockdown — Anant Chand</title>
 <meta name="description" content="March 2020. Decathlon's stores were built for touching and trying, and then they closed. A rooftop staycation campaign, social sport challenges and a drive-through pick-up rolled out to every store.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Selling sport through a locked door — Anant Chand">
+<meta property="og:title" content="How I created UI during COVID — Anant Chand">
 <meta property="og:description" content="A campaign, a community and a drive-through, designed in lockdown.">
 <meta property="og:image" content="../assets/img/decathlon/cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0B0E">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261219d">
-<link rel="stylesheet" href="../assets/css/decathlon.css?v=20261219d">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261221a">
+<link rel="stylesheet" href="../assets/css/decathlon.css?v=20261221a">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -38,7 +38,8 @@
 
     <header class="wrap cs-header">
       <p class="eyebrow">Case study — Decathlon India · Bengaluru · 2020</p>
-      <h1>Selling sport through a locked door</h1>
+      <p class="brand-tag brand-tag--lg">DECATHLON</p>
+      <h1>How I created UI during COVID</h1>
       <p class="cs-header__outcome">
         Decathlon’s stores were built for touching, trying and playing. In March 2020 they
         closed overnight. This is how a campaign, a community and a drive-through kept people
@@ -64,18 +65,29 @@
       <div class="wrap dk-story__grid">
 
         <div class="dk-stage-wrap">
-          <div class="dk-stage" data-scene="1" aria-hidden="true">
+          <div class="dk-tilt"><div class="dk-stage" data-scene="1" aria-hidden="true">
             <svg viewBox="0 0 800 500" role="presentation" focusable="false">
               <defs>
+                <linearGradient id="dkFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22A6E6"/><stop offset="1" stop-color="#0071AD"/></linearGradient>
+                <linearGradient id="dkSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#005E92"/><stop offset="1" stop-color="#00436A"/></linearGradient>
+                <linearGradient id="dkTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5CC3F2"/><stop offset="1" stop-color="#2EA3DD"/></linearGradient>
+                <linearGradient id="dkGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1FAFF"/><stop offset=".5" stop-color="#CFEAF8"/><stop offset="1" stop-color="#A9D6EF"/></linearGradient>
+                <linearGradient id="dkCar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A73"/><stop offset=".55" stop-color="#E5484D"/><stop offset="1" stop-color="#B42F36"/></linearGradient>
+                <radialGradient id="dkGround" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+                <filter id="dkSoft" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
                 <g id="dk-store">
-                  <rect x="250" y="168" width="300" height="232" rx="6" fill="#0082C3"/>
+                  <ellipse cx="415" cy="404" rx="190" ry="14" fill="#000" opacity=".22" filter="url(#dkSoft)"/>
+                  <polygon points="550,168 586,146 586,384 550,400" fill="url(#dkSide)"/>
+                  <polygon points="250,168 286,146 586,146 550,168" fill="url(#dkTop)"/>
+                  <rect x="250" y="168" width="300" height="232" rx="4" fill="url(#dkFront)"/>
                   <rect x="250" y="168" width="300" height="12" rx="6" fill="#006FA8"/>
                   <rect x="270" y="190" width="260" height="40" rx="4" fill="#fff"/>
                   <text x="400" y="219" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="25" letter-spacing="2" fill="#0082C3">DECATHLON</text>
-                  <rect x="280" y="246" width="240" height="124" rx="4" fill="#D7EEFA"/>
+                  <rect x="280" y="246" width="240" height="124" rx="4" fill="url(#dkGlass)"/><path d="M296 252l40 0-34 112-20 0z" fill="#fff" opacity=".35"/>
                   <rect x="280" y="370" width="240" height="30" fill="#006FA8"/>
                 </g>
                 <g id="dk-person">
+                  <ellipse cx="0" cy="2" rx="22" ry="5" fill="#000" opacity=".22" filter="url(#dkSoft)"/>
                   <circle cx="0" cy="-58" r="13" fill="#F2C9A5"/>
                   <rect x="-14" y="-43" width="28" height="44" rx="12"/>
                 </g>
@@ -86,7 +98,7 @@
                 <ellipse cx="120" cy="80" rx="46" ry="16" fill="#fff" opacity=".8"/>
                 <ellipse cx="660" cy="60" rx="58" ry="18" fill="#fff" opacity=".7"/>
               </g>
-              <rect class="dk-ground" x="0" y="400" width="800" height="100"/>
+              <rect class="dk-ground" x="0" y="400" width="800" height="100"/><rect x="0" y="400" width="800" height="100" fill="url(#dkGround)"/>
 
               <!-- Scene 1: the experience store -->
               <g class="sc sc-1">
@@ -165,8 +177,10 @@
                 </g>
                 <g class="dk-bag"><rect x="570" y="352" width="24" height="26" rx="4" fill="#0082C3" stroke="#fff" stroke-width="2"/><path d="M576 352c0-9 12-9 12 0" fill="none" stroke="#fff" stroke-width="2"/></g>
                 <g class="dk-car">
-                  <rect x="0" y="400" width="170" height="40" rx="14" fill="#E5484D"/>
-                  <path d="M30 400l22-30h70l24 30z" fill="#E5484D"/>
+                  <ellipse cx="85" cy="458" rx="92" ry="8" fill="#000" opacity=".35" filter="url(#dkSoft)"/>
+                  <rect x="0" y="400" width="170" height="40" rx="14" fill="url(#dkCar)"/>
+                  <path d="M30 400l22-30h70l24 30z" fill="url(#dkCar)"/>
+                  <rect x="10" y="406" width="150" height="5" rx="2.5" fill="#fff" opacity=".35"/>
                   <path d="M58 398l16-22h22v22z M102 376h18l18 22h-36z" fill="#D7EEFA"/>
                   <circle cx="40" cy="442" r="15" fill="#10233A"/><circle cx="130" cy="442" r="15" fill="#10233A"/>
                   <circle cx="40" cy="442" r="6" fill="#9AA6B2"/><circle cx="130" cy="442" r="6" fill="#9AA6B2"/>
@@ -188,7 +202,7 @@
               </g>
             </svg>
             <p class="dk-stage__count"><span data-count>01</span> / 07</p>
-          </div>
+          </div></div>
         </div>
 
         <ol class="dk-steps">
@@ -281,7 +295,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/main.js?v=20261219d" defer></script>
-<script src="../assets/js/decathlon.js?v=20261219d" defer></script>
+<script src="../assets/js/main.js?v=20261221a" defer></script>
+<script src="../assets/js/decathlon.js?v=20261221a" defer></script>
 </body>
 </html>

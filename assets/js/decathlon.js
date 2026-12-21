@@ -19,3 +19,19 @@
   }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
   steps.forEach(function (s) { io.observe(s); });
 })();
+(function () {
+  var tilt = document.querySelector(".dk-tilt"); if (!tilt) return;
+  var stage = tilt.querySelector(".dk-stage");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  tilt.classList.add("is-idle");
+  var t = null;
+  function move(x, y) {
+    var r = tilt.getBoundingClientRect();
+    var dx = (x - (r.left + r.width / 2)) / r.width, dy = (y - (r.top + r.height / 2)) / r.height;
+    tilt.classList.remove("is-idle");
+    stage.style.transform = "rotateX(" + (-dy * 10).toFixed(2) + "deg) rotateY(" + (dx * 12).toFixed(2) + "deg)";
+    clearTimeout(t); t = setTimeout(function () { stage.style.transform = ""; tilt.classList.add("is-idle"); }, 1600);
+  }
+  tilt.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") move(e.clientX, e.clientY); });
+  tilt.addEventListener("pointerleave", function () { clearTimeout(t); stage.style.transform = ""; tilt.classList.add("is-idle"); });
+})();
