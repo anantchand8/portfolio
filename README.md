@@ -287,7 +287,7 @@ unapproved experiment numbers in every screenshot.
   Pages use `<picture>`, so browsers pick the lightest file they support.
   When you add a new image, a plain `<img src="....webp">` still works; the AVIF copy is optional.
 - **Minifying happens on Vercel, not in your files.** `vercel.json` tells Vercel to run
-  `npm run build` (`tools/build.mjs`), which copies the site into `dist/` and minifies HTML, CSS and JS.
+  `npm run build` (`build.mjs`), which copies the site into `dist/` and minifies HTML, CSS and JS.
   Your files stay readable, so you (or Claude) can keep editing them normally.
 - **Caching:** `vercel.json` sets caching for `/assets` (1 day, refreshed in the background).
   When you change a CSS or JS file, bump the `?v=` number in the HTML so visitors get the new file.
