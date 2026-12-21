@@ -1601,7 +1601,16 @@ picture > source { display: none; }
   background: #EAF5FD; color: #0E3A5C; font-weight: 700; font-size: 1.3cqw;
   border-radius: .9cqw .9cqw 0 0;
   transform-origin: 50% 60%;
-  animation: gqt-pop 5s cubic-bezier(.34,1.56,.64,1) infinite;
+  transition: transform .45s cubic-bezier(.34,1.56,.64,1), background .3s ease, color .3s ease, box-shadow .3s ease, border-radius .3s ease;
+}
+/* Touch screens: no hover, so it pops on its own. With a mouse it pops on hover. */
+@media (hover: none) { .gqt__gpt { animation: gqt-pop 5s cubic-bezier(.34,1.56,.64,1) infinite; } }
+@media (hover: hover) {
+  .card:hover .gqt__gpt, .card:focus-within .gqt__gpt {
+    transform: translate(-2.4cqw, -1.6cqw) scale(1.32);
+    background: #fff; color: #0B6FC2; border-radius: 1cqw;
+    box-shadow: 0 0 0 .3cqw #3FA2EE, 0 0 2.4cqw .4cqw rgba(63,162,238,.65), 0 1.6cqw 3cqw rgba(16,35,58,.35);
+  }
 }
 .gqt__chip {
   position: absolute; margin: 0; z-index: 4;
@@ -1679,3 +1688,51 @@ picture > source { display: none; }
   90%           { transform: rotate(-2.5deg) scale(1.03); }
 }
 @media (prefers-reduced-motion: reduce) { .hl-years { animation: none; } }
+
+/* Home: highlighted figures in the outcome line light up on hover */
+.card__outcome strong { display: inline-block; margin-inline: .14em; transition: transform .4s cubic-bezier(.34,1.56,.64,1), color .3s ease, text-shadow .3s ease; }
+@media (hover: hover) {
+  .card:hover .card__outcome strong, .card:focus-within .card__outcome strong {
+    color: var(--aurora); transform: scale(1.14) rotate(-1.5deg);
+    text-shadow: 0 0 .9em color-mix(in srgb, var(--aurora) 55%, transparent);
+  }
+}
+
+/* Home: the big metric counts up, and pops again on hover */
+.card__metric strong { font-variant-numeric: tabular-nums; transform-origin: left center; }
+.card__metric strong.is-popping { animation: metric-pop .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes metric-pop { 0% { transform: scale(1); } 45% { transform: scale(1.16); } 100% { transform: scale(1); } }
+
+/* Home: AI projects filter */
+.work-filter { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin: 0 0 var(--s-6); flex-wrap: wrap; }
+.work-filter__count { margin: 0; font-family: var(--font-mono); font-size: var(--t-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.work-filter__btn {
+  display: inline-flex; align-items: center; gap: .7em; min-height: 44px;
+  padding: .55em 1.1em .55em .8em; border-radius: 999px; cursor: pointer;
+  font: inherit; color: var(--ink); text-align: left;
+  background: color-mix(in srgb, var(--paper-sunk) 80%, transparent);
+  border: 1px solid var(--rule-strong);
+  transition: background .3s ease, border-color .3s ease, box-shadow .3s ease, transform .2s ease;
+}
+.work-filter__btn:hover { border-color: var(--aurora); transform: translateY(-1px); }
+.work-filter__spark { color: var(--aurora); font-size: 1.1em; transition: transform .5s ease; }
+.work-filter__txt { display: grid; line-height: 1.2; }
+.work-filter__txt b { font-size: var(--t-sm); }
+.work-filter__txt span { font-size: var(--t-xs); color: var(--ink-3); }
+.work-filter__btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--aurora) 16%, var(--paper-sunk));
+  border-color: var(--aurora);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aurora) 22%, transparent), 0 0 28px -6px var(--aurora);
+}
+.work-filter__btn[aria-pressed="true"] .work-filter__spark { transform: rotate(180deg) scale(1.2); }
+.work-filter__btn[aria-pressed="true"] .work-filter__txt span::before { content: "Showing only AI projects · tap to show all"; }
+.work-filter__btn[aria-pressed="true"] .work-filter__txt span { font-size: 0; }
+.work-filter__btn[aria-pressed="true"] .work-filter__txt span::before { font-size: var(--t-xs); }
+.timeline-work.is-ai .card:not([data-ai]), .timeline-work .year-group.is-empty { display: none; }
+.timeline-work.is-ai .card[data-ai] { animation: ai-in .5s cubic-bezier(.22,1,.36,1); }
+@keyframes ai-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .card__outcome strong { transform: none; }
+  .card__metric strong.is-popping, .timeline-work.is-ai .card[data-ai] { animation: none; }
+}

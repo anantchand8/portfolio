@@ -283,3 +283,68 @@
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
   targets.forEach(function (el) { io.observe(el); });
 })();
+
+/* ---------------------------------------------------------
+   Home: card metrics count up once when they come into view,
+   and roll again with a pop on hover. Plus the AI filter.
+   --------------------------------------------------------- */
+(function () {
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var metrics = document.querySelectorAll(".card__metric strong");
+  function parse(el) {
+    var t = el.getAttribute("data-final") || el.textContent.trim();
+    el.setAttribute("data-final", t);
+    var m = t.match(/^([^\d]*)([\d.,]+)(.*)$/);
+    if (!m) return null;
+    var dec = (m[2].split(".")[1] || "").length;
+    return { pre: m[1], n: parseFloat(m[2].replace(/,/g, "")), dec: dec, suf: m[3], text: t };
+  }
+  function roll(el, ms) {
+    var d = parse(el); if (!d) return;
+    if (el._raf) cancelAnimationFrame(el._raf);
+    var t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = k < 1 ? d.pre + (d.n * e).toFixed(d.dec) + d.suf : d.text;
+      if (k < 1) el._raf = requestAnimationFrame(step); else el._raf = null;
+    }
+    el._raf = requestAnimationFrame(step);
+  }
+  if (!calm && metrics.length && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        roll(e.target, 750); io.unobserve(e.target);
+      });
+    }, { threshold: 0.6 });
+    metrics.forEach(function (el) {
+      var d = parse(el); if (!d) return;
+      io.observe(el);
+      var card = el.closest(".card");
+      card.addEventListener("pointerenter", function (ev) {
+        if (ev.pointerType !== "mouse" || el._raf) return;
+        roll(el, 450);
+        el.classList.remove("is-popping"); void el.offsetWidth; el.classList.add("is-popping");
+      });
+    });
+  }
+
+  var btn = document.querySelector("[data-ai-filter]");
+  var tl = document.querySelector(".timeline-work");
+  if (btn && tl) {
+    var count = document.querySelector("[data-work-count]");
+    btn.addEventListener("click", function () {
+      var on = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      tl.classList.toggle("is-ai", on);
+      var shown = 0;
+      tl.querySelectorAll(".year-group").forEach(function (g) {
+        var n = on ? g.querySelectorAll(".card[data-ai]").length : g.querySelectorAll(".card").length;
+        g.classList.toggle("is-empty", n === 0); shown += n;
+      });
+      tl.querySelectorAll(".card").forEach(function (c) { c.classList.add("is-in"); });
+      if (count) count.textContent = shown;
+    });
+  }
+})();

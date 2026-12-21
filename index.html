@@ -14,8 +14,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0B0E">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css?v=20261221c">
-<link rel="stylesheet" href="assets/css/pearl-pal.css?v=20261221c">
+<link rel="stylesheet" href="assets/css/style.css?v=20261221d">
+<link rel="stylesheet" href="assets/css/pearl-pal.css?v=20261221d">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -103,6 +103,14 @@
   <section class="wrap section section--rule" id="work" aria-labelledby="work-h">
     <h2 class="visually-hidden" id="work-h">Work</h2>
 
+    <div class="work-filter reveal">
+      <p class="work-filter__count" aria-live="polite"><span data-work-count>5</span> projects</p>
+      <button class="work-filter__btn" type="button" aria-pressed="false" data-ai-filter>
+        <span class="work-filter__spark" aria-hidden="true">✦</span>
+        <span class="work-filter__txt"><b>AI projects</b><span>See only projects created with AI</span></span>
+      </button>
+    </div>
+
     <div class="timeline-work">
       <div class="year-group">
         <p class="year" aria-label="Projects from 2023"><span>2023</span></p>
@@ -122,10 +130,50 @@
           </div>
         </figure>
       </li>
-              <li class="card reveal">
+        </ol>
+      </div>
+      <div class="year-group">
+        <p class="year" aria-label="Projects from 2026"><span>2026</span></p>
+        <ol class="cards">
+      <li class="card reveal" data-ai>
+        <div class="card__body">
+          <p class="card__metric"><strong>20</strong> live expressions</p>
+          <h2 class="card__title"><a href="work/pearl-pal.html">Designing cute on purpose, built with AI</a></h2>
+          <p class="card__outcome">An AI companion for a page with a <strong>76% bounce rate</strong>, designed and built AI-first with Claude and ChatGPT.</p>
+          <ul class="card__meta card__pills"><li>Built with AI</li><li>AI companion</li><li>Character design</li></ul>
+        </div>
+        <div class="shot card__visual">
+          <div class="pp-cardvis" data-pp-watch>
+            <p class="pp-badge">Live character</p>
+            <p class="pp-bub" aria-hidden="true">Hi, I'm Pearl!</p>
+            <div id="ppCard"></div>
+          </div>
+        </div>
+      </li>
+      <li class="card reveal" data-ai>
+        <div class="card__body">
+          <p class="card__metric"><strong>5 days</strong> from brief to live</p>
+          <h2 class="card__title"><a href="work/account-security.html">A self-serve home for how employees sign in</a></h2>
+          <p class="card__outcome">A one-line passkey brief, live in <strong>five days</strong>.</p>
+          <ul class="card__meta card__pills"><li>AI-first workflow</li><li>Passkeys and SSO</li><li>Live today</li></ul>
+        </div>
+        <figure class="shot card__visual">
+          <div class="shot__frame">
+            <picture><source type="image/avif" srcset="assets/img/account-dashboard/cover-800.avif 800w, assets/img/account-dashboard/cover.avif 2400w" sizes="(max-width: 52em) 100vw, 60vw"><img srcset="assets/img/account-dashboard/cover-800.webp 800w, assets/img/account-dashboard/cover.webp 2400w" sizes="(max-width: 52em) 100vw, 60vw" src="assets/img/account-dashboard/cover.webp"
+                 alt="The Account Dashboard Home page on a MacBook Pro, an iPad and an iPhone 16 Pro."
+                 width="2400" height="1500" loading="lazy" decoding="async"></picture>
+          </div>
+        </figure>
+      </li>
+        </ol>
+      </div>
+      <div class="year-group">
+        <p class="year" aria-label="Projects from 2023"><span>2023</span></p>
+        <ol class="cards">
+      <li class="card reveal">
         <div class="card__body">
           <p class="card__metric"><strong>25M+</strong> answer pages, one design</p>
-          <h2 class="card__title"><a href="work/gqa-redesign.html">Two faces, one page</a></h2>
+          <h2 class="card__title"><a href="work/gqa-redesign.html">SEO GQA page redesign</a></h2>
           <p class="card__outcome">Two clashing answer-page designs, merged into one JustAnswer page.</p>
           <ul class="card__meta card__pills"><li>Mobile redesign</li><li>Co-design with engineers</li><li>User testing</li></ul>
         </div>
@@ -141,31 +189,6 @@
           </div>
         </div>
       </li>
-        </ol>
-      </div>
-      <div class="year-group">
-        <p class="year" aria-label="Projects from 2026"><span>2026</span></p>
-        <ol class="cards">
-      <li class="card reveal">
-        <div class="card__body">
-          <p class="card__metric"><strong>20</strong> live expressions</p>
-          <h2 class="card__title"><a href="work/pearl-pal.html">Designing cute on purpose</a></h2>
-          <p class="card__outcome">An AI companion built on the science of cuteness, for a page with a <strong>76% bounce rate</strong>.</p>
-          <ul class="card__meta card__pills"><li>AI companion</li><li>Character design</li><li>Behavioural science</li></ul>
-        </div>
-        <div class="shot card__visual">
-          <div class="pp-cardvis" data-pp-watch>
-            <p class="pp-badge">Live character</p>
-            <p class="pp-bub" aria-hidden="true">Hi, I'm Pearl!</p>
-            <div id="ppCard"></div>
-          </div>
-        </div>
-      </li>
-        </ol>
-      </div>
-      <div class="year-group">
-        <p class="year" aria-label="Projects from 2023"><span>2023</span></p>
-        <ol class="cards">
       <li class="card reveal">
         <div class="card__body">
           <p class="card__metric"><strong>~77%</strong> more Pearl engagement</p>
@@ -237,26 +260,6 @@
       </li>
         </ol>
       </div>
-      <div class="year-group">
-        <p class="year" aria-label="Projects from 2026"><span>2026</span></p>
-        <ol class="cards">
-      <li class="card reveal">
-        <div class="card__body">
-          <p class="card__metric"><strong>5 days</strong> from brief to live</p>
-          <h2 class="card__title"><a href="work/account-security.html">A self-serve home for how employees sign in</a></h2>
-          <p class="card__outcome">A one-line passkey brief, live in <strong>five days</strong>.</p>
-          <ul class="card__meta card__pills"><li>AI-first workflow</li><li>Passkeys and SSO</li><li>Live today</li></ul>
-        </div>
-        <figure class="shot card__visual">
-          <div class="shot__frame">
-            <picture><source type="image/avif" srcset="assets/img/account-dashboard/cover-800.avif 800w, assets/img/account-dashboard/cover.avif 2400w" sizes="(max-width: 52em) 100vw, 60vw"><img srcset="assets/img/account-dashboard/cover-800.webp 800w, assets/img/account-dashboard/cover.webp 2400w" sizes="(max-width: 52em) 100vw, 60vw" src="assets/img/account-dashboard/cover.webp"
-                 alt="The Account Dashboard Home page on a MacBook Pro, an iPad and an iPhone 16 Pro."
-                 width="2400" height="1500" loading="lazy" decoding="async"></picture>
-          </div>
-        </figure>
-      </li>
-        </ol>
-      </div>
     </div>
 
     <p class="see-more reveal">
@@ -308,7 +311,7 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=20261221c" defer></script>
-<script src="assets/js/pearl-pal.js?v=20261221c" defer></script>
+<script src="assets/js/main.js?v=20261221d" defer></script>
+<script src="assets/js/pearl-pal.js?v=20261221d" defer></script>
 </body>
 </html>
