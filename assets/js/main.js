@@ -142,7 +142,7 @@
       var dx = px - (r.left + r.width / 2);
       var dy = py - (r.top + r.height * 0.42);
       var d = Math.sqrt(dx * dx + dy * dy) || 1;
-      var k = Math.min(1, d / 420);
+      var k = Math.min(1, d / 260);
       tx = (dx / d) * k;
       ty = (dy / d) * k;
       if (!raf) raf = requestAnimationFrame(step);
@@ -151,7 +151,7 @@
       raf = 0;
       cx += (tx - cx) * 0.18;
       cy += (ty - cy) * 0.18;
-      eyes.forEach(function (p) { p.setAttribute("transform", "translate(" + (cx * 5.5).toFixed(2) + " " + (cy * 4.5).toFixed(2) + ")"); });
+      eyes.forEach(function (p) { p.setAttribute("transform", "translate(" + (cx * 7.5).toFixed(2) + " " + (cy * 7).toFixed(2) + ")"); });
       if (head && !calm) head.setAttribute("transform", "translate(" + (cx * 7).toFixed(2) + " " + (cy * 5).toFixed(2) + ") rotate(" + (cx * 4).toFixed(2) + " 150 170)");
       if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) raf = requestAnimationFrame(step);
     }
