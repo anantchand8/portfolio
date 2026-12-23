@@ -1,0 +1,249 @@
+/* NYUD case study. Built from the Figma "NYUD · Portfolio page" frames P1.1 to P1.7 (desktop) and P2.1 to P2.7 (mobile). */
+
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300; font-display: swap; src: url(../fonts/nyud/cormorant-garamond-latin-300-normal.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300; font-display: swap; src: url(../fonts/nyud/cormorant-garamond-latin-300-italic.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/nyud/cormorant-garamond-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/nyud/cormorant-garamond-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/nyud/manrope-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 500; font-display: swap; src: url(../fonts/nyud/manrope-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/nyud/manrope-latin-600-normal.woff2) format("woff2"); }
+
+@property --ny-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
+.ny-page {
+  --ny-ink: #F3EBDD;
+  --ny-ink-2: rgba(243, 235, 221, .78);
+  --ny-ink-3: rgba(243, 235, 221, .6);
+  --ny-gold: #C9A24B;
+  --ny-gold-2: #E2C77D;
+  --ny-deep: #0A1F1A;
+  --ny-bg: linear-gradient(148deg, #0A1F1A 14.6%, #14302B 53.5%, #1F4D3A 85.4%);
+  --ny-serif: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --ny-sans: "Manrope", system-ui, sans-serif;
+  --hdr: 61px;
+  background: var(--ny-deep);
+}
+.ny { position: relative; font-family: var(--ny-sans); color: var(--ny-ink); background: var(--ny-bg); background-attachment: fixed; }
+.ny-page .site-header { background: color-mix(in srgb, #0A1F1A 86%, transparent); border-bottom-color: rgba(201, 162, 75, .18); }
+
+/* The site sets picture { display: contents }; this page sizes its pictures, so they need a box. */
+.ny picture { display: block; }
+.ny-product__item picture { display: block; }
+
+/* ---------- shared type ---------- */
+.ny-eyebrow { margin: 0; font: 500 13px/1.3 var(--ny-sans); letter-spacing: .22em; text-transform: uppercase; color: var(--ny-gold); }
+.ny-title, .ny-h2 { margin: 0; font-family: var(--ny-serif); font-weight: 300; color: var(--ny-ink); letter-spacing: -.005em; }
+.ny-title em, .ny-h2 em { font-style: italic; color: var(--ny-gold-2); }
+.ny-title { font-size: clamp(40px, 4vw, 58px); line-height: 1.07; margin-top: 14px; }
+.ny-h2 { font-size: clamp(40px, 4.2vw, 60px); line-height: 1.07; margin-top: 24px; }
+.ny-body { margin: 28px 0 0; max-width: 34em; font: 400 18px/29px var(--ny-sans); color: var(--ny-ink-2); }
+
+.ny-pills { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.ny-pills li {
+  position: relative; padding: 10px 18px; border-radius: 100px;
+  font: 500 13px/1.3 var(--ny-sans); color: rgba(243, 235, 221, .92);
+  background: rgba(243, 235, 221, .04); border: 1px solid rgba(201, 162, 75, .6);
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), background .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.ny-pills li:hover { transform: translateY(-2px); background: rgba(201, 162, 75, .12); border-color: var(--ny-gold); box-shadow: 0 0 22px -6px rgba(226, 199, 125, .55); }
+
+/* Gold light that travels around a border */
+.ny-pills li::after, .ny-shine-border::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--ny-a), transparent 0 78%, rgba(255, 228, 150, .95) 86%, transparent 94%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: ny-orbit 4.8s linear infinite;
+}
+.ny-pills li:nth-child(2)::after { animation-delay: -1.2s; }
+.ny-pills li:nth-child(3)::after { animation-delay: -2.4s; }
+.ny-pills li:nth-child(4)::after { animation-delay: -3.6s; }
+@keyframes ny-orbit { to { --ny-a: 360deg; } }
+
+/* Gold glint that sweeps across the logos */
+.ny-shine { position: relative; display: inline-block; overflow: hidden; }
+.ny-shine::after {
+  content: ""; position: absolute; inset: -20% auto -20% -60%; width: 45%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 236, 170, .85), transparent);
+  transform: skewX(-18deg); mix-blend-mode: screen;
+  animation: ny-glint 5.5s ease-in-out infinite;
+}
+@keyframes ny-glint { 0%, 62% { left: -60%; } 86%, 100% { left: 130%; } }
+
+.ny-cue { margin: 0; display: flex; align-items: center; gap: 12px; font: 500 11px/1 var(--ny-sans); letter-spacing: .18em; text-transform: uppercase; color: var(--ny-ink-3); }
+.ny-cue b { font-weight: 500; color: var(--ny-gold); }
+.ny-cue__line { width: 44px; height: 1px; background: var(--ny-gold); transform-origin: left; animation: ny-line 2.6s ease-in-out infinite; }
+@keyframes ny-line { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.55); } }
+
+.ny-glow { position: absolute; border-radius: 50%; pointer-events: none; }
+.ny-glow--warm { width: 900px; height: 900px; left: 50%; top: 50%; transform: translate(-50%, -48%);
+  background: radial-gradient(closest-side, rgba(226, 199, 125, .2), rgba(120, 150, 100, .1) 45%, transparent 72%); }
+.ny-glow--small { width: 110%; aspect-ratio: 1; left: -5%; top: 4%; background: radial-gradient(closest-side, rgba(226, 199, 125, .18), transparent 70%); }
+
+/* Progress dots, fixed at the right edge */
+.ny-dots { position: fixed; right: 42px; top: 50%; transform: translateY(-50%); z-index: 20; list-style: none; margin: 0; padding: 0; display: grid; gap: 27px; justify-items: center; }
+.ny-dots li { width: 7px; height: 7px; border-radius: 50%; background: rgba(243, 235, 221, .35); transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), background .3s ease, box-shadow .3s ease; }
+.ny-dots li.is-on { background: var(--ny-gold-2); transform: scale(1.7); box-shadow: 0 0 10px rgba(226, 199, 125, .7); }
+
+/* Botanicals: they sway like they are in a breeze */
+.ny-bot { position: absolute; pointer-events: none; z-index: 1; }
+.ny-bot img { display: block; width: 100%; height: auto; }
+.ny-bot--leaf { opacity: .35; transform-origin: 50% 100%; animation: ny-sway 7s ease-in-out infinite; }
+.ny-bot--a { width: 120px; right: 60px; bottom: -90px; --r: 28deg; }
+.ny-bot--b { width: 170px; right: -40px; bottom: -40px; --r: 48deg; animation-duration: 8.5s; animation-delay: -3s; }
+@keyframes ny-sway { 0%, 100% { transform: rotate(var(--r, 0deg)); } 50% { transform: rotate(calc(var(--r, 0deg) + 5deg)) translateY(-4px); } }
+
+/* ================= HERO ================= */
+.ny-hero { position: relative; height: 420vh; }
+.ny-hero__stage { position: sticky; top: var(--hdr); height: calc(100vh - var(--hdr)); height: calc(100svh - var(--hdr)); overflow: hidden; }
+.ny-hero__copy { position: absolute; left: 96px; top: 54px; z-index: 3; }
+.ny-hero__pills { position: absolute; right: 96px; top: 56px; margin: 0; z-index: 3; }
+.ny-hero__text { position: absolute; right: 110px; bottom: 76px; width: 300px; margin: 0; font: 400 14px/23px var(--ny-sans); color: var(--ny-ink-2); z-index: 3; }
+.ny-hero__cue { position: absolute; left: 96px; bottom: 38px; z-index: 3; }
+
+/* Positions are the Figma P1.1 frame (1440 x 900) as percentages of the stage */
+.ny-hero__scene { position: absolute; inset: 0; z-index: 2; }
+.ny-wordmark { position: absolute; left: 9.7%; width: 80.6%; top: 36.5%; }
+.ny-wordmark img { display: block; width: 100%; height: auto; }
+.ny-mark { position: absolute; left: 38.3%; top: 43%; width: clamp(48px, 5.1%, 78px); border-radius: 50%; animation: ny-bob 5.6s ease-in-out infinite alternate; }
+.ny-mark img { display: block; width: 100%; height: auto; }
+@keyframes ny-bob { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+
+.ny-product { position: absolute; left: 50%; top: 14.8%; height: 65.5%; aspect-ratio: 401 / 590; transform: translateX(-50%); perspective: 1400px; }
+.ny-product__float { position: relative; height: 100%; animation: ny-float 5.6s ease-in-out infinite alternate; }
+@keyframes ny-float { from { transform: translateY(0) rotate(-1.4deg); } to { transform: translateY(-24px) rotate(1.4deg); } }
+.ny-product__item { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: rotateY(90deg) scale(.92); transition: opacity .25s ease .2s, transform .45s cubic-bezier(.45, 0, .2, 1); backface-visibility: hidden; }
+.ny-product__item.is-on { opacity: 1; transform: none; transition: opacity .25s ease .2s, transform .5s cubic-bezier(.2, .8, .2, 1) .2s; }
+.ny-product__item.is-out { opacity: 0; transform: rotateY(-90deg) scale(.92); transition: opacity .2s ease, transform .4s cubic-bezier(.45, 0, .8, .4); }
+.ny-product__item picture { display: block; height: 100%; }
+.ny-product__item img { display: block; height: 100%; width: auto; margin: 0 auto; }
+.ny-product__item--box picture { height: 86%; align-self: center; }
+.ny-product__item--box img { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .4)); }
+.ny-product__shadow { position: absolute; left: 0; right: 0; bottom: -7%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .45), transparent); animation: ny-shadow 5.6s ease-in-out infinite alternate; }
+@keyframes ny-shadow { from { transform: scale(1); opacity: .9; } to { transform: scale(.86); opacity: .6; } }
+
+/* ================= STORY ================= */
+.ny-story { position: relative; }
+.ny-story__stage { position: sticky; top: var(--hdr); height: calc(100vh - var(--hdr)); height: calc(100svh - var(--hdr)); overflow: hidden; z-index: 0; }
+.ny-brandbar { position: absolute; left: 96px; right: 96px; top: 26px; display: flex; justify-content: space-between; align-items: center; z-index: 4; }
+.ny-logo img { display: block; width: 200px; height: auto; }
+.ny-brandbar__tag { margin: 0; font: 500 12px/1 var(--ny-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ny-gold); }
+
+.ny-visuals { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; perspective: 1600px; }
+.ny-vis { position: absolute; margin: 0; inset: 0; display: grid; place-items: center; opacity: 0; transform: rotateY(90deg); transition: opacity .2s ease, transform .45s cubic-bezier(.45, 0, .55, 1); backface-visibility: hidden; }
+.ny-vis.is-on { opacity: 1; transform: none; transition: opacity .2s ease .22s, transform .45s cubic-bezier(.45, 0, .55, 1) .22s; }
+.ny-vis.is-out { opacity: 0; transform: rotateY(-90deg); }
+.ny-vis--card picture { display: block; width: min(540px, 76%, calc((100vh - var(--hdr) - 150px) * .744)); margin-top: 40px; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .35)); transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.ny-vis--card picture img { display: block; width: 100%; height: auto; }
+.ny-vis--card:hover picture { transform: translateY(-6px) scale(1.015); }
+.ny-vis--boxes, .ny-vis--range { place-items: initial; }
+.ny-vis .b { position: absolute; height: auto; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .45)); animation: ny-float 6s ease-in-out infinite alternate; }
+.ny-vis--boxes .b1 { width: 32%; left: 12%; top: 31%; transform: rotate(-4deg); animation-delay: -1s; }
+.ny-vis--boxes .b2 { width: 32%; left: 50%; top: 33%; animation-delay: -2.4s; }
+.ny-vis--boxes .b3 { width: 34%; left: 30%; top: 26%; animation-delay: -3.6s; }
+.ny-vis--range .b1 { width: 21%; left: 9%; top: 45%; animation-delay: -1s; }
+.ny-vis--range .b2 { width: 25%; left: 30%; top: 37%; animation-delay: -2s; }
+.ny-vis--range .b3 { width: 34%; left: 48%; top: 28%; animation-delay: -3s; }
+.ny-floor { position: absolute; left: 14%; right: 14%; top: 82%; height: 5%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .5), transparent); }
+.ny-vis--photo { place-items: initial; }
+.ny-vis--photo picture, .ny-vis--photo picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.ny-vis--photo::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 22%; background: linear-gradient(rgba(10, 31, 26, .65), transparent); z-index: 1; }
+.ny-vis--photo .ny-vis__box { position: absolute; width: 30%; right: -7%; bottom: 4%; z-index: 2; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .5)); animation: ny-float 6s ease-in-out infinite alternate; }
+
+.ny-bot--deco { right: 0; bottom: 0; width: 160px; opacity: 0; transform: translate(40px, 40px) rotate(-12deg); transition: opacity .6s ease, transform .9s cubic-bezier(.22, 1, .36, 1); }
+.ny-bot--deco.is-on { opacity: .55; transform: translate(26%, 10%); }
+.ny-bot--deco.is-on img { animation: ny-sway 7s ease-in-out infinite; transform-origin: 50% 100%; }
+.ny-bot--leafy { width: 130px; }
+.ny-bot--leafy.is-on { transform: translate(10%, 18%) rotate(38deg); }
+
+.ny-scenes { position: relative; z-index: 2; margin-top: calc(-100vh + var(--hdr)); margin-top: calc(-100svh + var(--hdr)); }
+.ny-scene { min-height: calc(100vh - var(--hdr)); min-height: calc(100svh - var(--hdr)); display: flex; align-items: center; padding: 120px 150px 90px 54%; box-sizing: border-box; }
+.ny-sheet { width: 100%; max-width: 560px; }
+.ny-sheet .ny-cue { margin-top: 56px; }
+.ny-sheet > * { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .7s cubic-bezier(.22, 1, .36, 1); }
+.ny-scene.is-in .ny-sheet > * { opacity: 1; transform: none; }
+.ny-scene.is-in .ny-sheet > :nth-child(2) { transition-delay: .06s; }
+.ny-scene.is-in .ny-sheet > :nth-child(3) { transition-delay: .12s; }
+.ny-scene.is-in .ny-sheet > :nth-child(4) { transition-delay: .18s; }
+.ny-scene.is-in .ny-sheet > :nth-child(5) { transition-delay: .24s; }
+
+.ny-steps { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 16px; }
+.ny-steps li { border-left: 1px solid var(--ny-gold); padding: 2px 0 4px 20px; transition: transform .35s ease, border-color .3s ease; }
+.ny-steps li:hover { transform: translateX(4px); border-color: var(--ny-gold-2); }
+.ny-steps h3 { margin: 0; font: 400 26px/1.2 var(--ny-serif); color: var(--ny-ink); }
+.ny-steps p { margin: 6px 0 0; font: 400 15px/23px var(--ny-sans); color: var(--ny-ink-2); }
+
+.ny-btn {
+  position: relative; display: inline-flex; align-items: center; gap: 12px; margin-top: 56px;
+  padding: 14px 26px; border-radius: 100px; background: #C9A24B; color: #10231B;
+  font: 600 15px/1 var(--ny-sans); text-decoration: none;
+  box-shadow: 0 10px 30px -10px rgba(226, 199, 125, .6);
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background .3s ease;
+}
+.ny-btn span { transition: transform .3s ease; }
+.ny-btn:hover { background: #E2C77D; transform: translateY(-2px); }
+.ny-btn:hover span { transform: translateX(4px); }
+.ny-shine-border::after { inset: -3px; padding: 2px; }
+
+.ny-page .pager { position: relative; z-index: 3; padding-top: 60px; padding-bottom: 40px; }
+
+/* ================= MOBILE (P2.x) ================= */
+@media (max-width: 860px) {
+  .ny { background-attachment: scroll; }
+  .ny-dots { display: none; }
+  .ny-hero { height: 400svh; }
+  .ny-hero__copy { left: 24px; right: 24px; top: 20px; }
+  .ny-title { font-size: 31px; line-height: 1.12; margin-top: 10px; }
+  .ny-eyebrow { font-size: 11px; letter-spacing: .2em; }
+  .ny-hero__pills { left: 24px; right: 24px; top: 132px; gap: 8px; }
+  .ny-hero__pills li { padding: 8px 14px; font-size: 12px; }
+  .ny-wordmark { left: 4%; width: 92%; top: 50.5%; }
+  .ny-product { top: 34%; height: 43%; }
+  .ny-mark { display: none; }
+  .ny-hero__text { left: 24px; right: 24px; width: auto; bottom: 62px; font-size: 13px; line-height: 21px; }
+  .ny-hero__cue { left: 24px; bottom: 26px; }
+  .ny-bot--a, .ny-bot--b { display: none; }
+  .ny-glow--warm { width: 560px; height: 560px; }
+
+  .ny-story__stage { height: min(470px, 58svh); }
+  .ny-brandbar { left: 20px; right: 20px; top: 14px; }
+  .ny-logo img { width: 120px; }
+  .ny-brandbar__tag { display: none; }
+  .ny-visuals { width: 100%; }
+  .ny-vis--card picture { width: auto; height: calc(min(470px, 58svh) - 70px); margin-top: 40px; }
+  .ny-vis--card picture img { height: 100%; width: auto; }
+  .ny-vis--boxes .b1 { width: 28%; left: 14%; top: 26%; }
+  .ny-vis--boxes .b2 { width: 28%; left: 56%; top: 28%; }
+  .ny-vis--boxes .b3 { width: 31%; left: 34.5%; top: 20%; }
+  .ny-vis--range .b1 { width: 20%; left: 12%; top: 40%; }
+  .ny-vis--range .b2 { width: 24%; left: 33%; top: 32%; }
+  .ny-vis--range .b3 { width: 31%; left: 54%; top: 22%; }
+  .ny-vis--photo .ny-vis__box { width: 26%; right: 6%; bottom: 6%; }
+  .ny-bot--deco { display: none; }
+  .ny-floor { top: 66%; }
+
+  .ny-scenes { margin-top: 0; }
+  .ny-scene { min-height: 0; display: block; padding: 0; margin-top: 46svh; }
+  .ny-scene:first-child { margin-top: 0; }
+  .ny-sheet {
+    max-width: none; padding: 30px 24px 40px; border-radius: 26px 26px 0 0;
+    background: linear-gradient(180deg, #14302B, #0F2620 60%, #0A1F1A);
+    border-top: 1px solid rgba(201, 162, 75, .35);
+    box-shadow: 0 -24px 40px -12px rgba(0, 0, 0, .55);
+    min-height: calc(100svh - var(--hdr) - min(470px, 58svh));
+  }
+  .ny-sheet::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 4px; background: rgba(243, 235, 221, .25); margin: -14px auto 20px; }
+  .ny-h2 { font-size: 34px; line-height: 1.1; margin-top: 14px; }
+  .ny-body { font-size: 15px; line-height: 24px; margin-top: 16px; }
+  .ny-pills { margin-top: 20px; gap: 8px; }
+  .ny-pills li { padding: 8px 14px; font-size: 12px; }
+  .ny-sheet .ny-cue { margin-top: 30px; }
+  .ny-steps h3 { font-size: 22px; }
+  .ny-steps p { font-size: 14px; line-height: 21px; }
+  .ny-btn { margin-top: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny *, .ny *::before, .ny *::after { animation: none !important; }
+  .ny-product__item, .ny-vis { transform: none !important; transition: opacity .2s ease !important; }
+  .ny-sheet > * { opacity: 1; transform: none; }
+}
