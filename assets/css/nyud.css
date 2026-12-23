@@ -23,8 +23,9 @@
   --hdr: 61px;
   background: var(--ny-deep);
 }
-.ny { position: relative; font-family: var(--ny-sans); color: var(--ny-ink); background: var(--ny-bg); background-attachment: fixed; }
-.ny-page .site-header { background: color-mix(in srgb, #0A1F1A 86%, transparent); border-bottom-color: rgba(201, 162, 75, .18); }
+.ny { position: relative; font-family: var(--ny-sans); color: var(--ny-ink); background: var(--ny-deep); }
+.ny-hero__stage, .ny-story__stage { background: var(--ny-bg); }
+.ny-page .site-header { background: #0A1F1A; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: rgba(201, 162, 75, .18); }
 
 /* The site sets picture { display: contents }; this page sizes its pictures, so they need a box. */
 .ny picture { display: block; }
@@ -45,19 +46,22 @@
   background: rgba(243, 235, 221, .04); border: 1px solid rgba(201, 162, 75, .6);
   transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), background .3s ease, border-color .3s ease, box-shadow .3s ease;
 }
-.ny-pills li:hover { transform: translateY(-2px); background: rgba(201, 162, 75, .12); border-color: var(--ny-gold); box-shadow: 0 0 22px -6px rgba(226, 199, 125, .55); }
+.ny-pills li:hover { transform: translateY(-2px); background: rgba(226, 199, 125, .9); box-shadow: 0 0 22px -6px rgba(226, 199, 125, .55); }
 
-/* Gold light that travels around a border */
-.ny-pills li::after, .ny-shine-border::after {
-  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
-  background: conic-gradient(from var(--ny-a), transparent 0 78%, rgba(255, 228, 150, .95) 86%, transparent 94%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: ny-orbit 4.8s linear infinite;
-}
-.ny-pills li:nth-child(2)::after { animation-delay: -1.2s; }
-.ny-pills li:nth-child(3)::after { animation-delay: -2.4s; }
-.ny-pills li:nth-child(4)::after { animation-delay: -3.6s; }
-@keyframes ny-orbit { to { --ny-a: 360deg; } }
+/* Gold light that travels around a border: a rotating layer under an inner fill, so only transform animates */
+.ny-pills li { overflow: hidden; isolation: isolate; border-color: transparent; background: rgba(201, 162, 75, .55); }
+.ny-pills li::before { content: ""; position: absolute; left: 50%; top: 50%; width: 260%; aspect-ratio: 1; margin: -130% 0 0 -130%; z-index: -2;
+  background: conic-gradient(transparent 0 78%, rgba(255, 228, 150, .95) 86%, transparent 94%);
+  animation: ny-spin 4.8s linear infinite; animation-play-state: paused; will-change: transform; }
+.ny-pills li::after { content: ""; position: absolute; inset: 1px; border-radius: inherit; z-index: -1; background: #14322B; transition: background .3s ease; }
+.ny-pills li:hover::after { background: #1E3E33; }
+.ny-pills li:nth-child(2)::before { animation-delay: -1.2s; }
+.ny-pills li:nth-child(3)::before { animation-delay: -2.4s; }
+.ny-pills li:nth-child(4)::before { animation-delay: -3.6s; }
+.ny-hero.is-live .ny-pills li::before, .ny-scene.is-active .ny-pills li::before { animation-play-state: running; }
+@keyframes ny-spin { to { transform: rotate(1turn); } }
+.ny-shine-border::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; border: 1px solid rgba(255, 228, 150, .7); opacity: 0; animation: ny-pulse 2.6s ease-in-out infinite; pointer-events: none; }
+@keyframes ny-pulse { 0%, 100% { opacity: 0; transform: scale(.98); } 50% { opacity: 1; transform: scale(1.02); } }
 
 /* Gold glint that sweeps across the logos */
 .ny-shine { position: relative; display: inline-block; overflow: hidden; }
@@ -81,6 +85,8 @@
 
 /* Progress dots, fixed at the right edge */
 .ny-dots { position: fixed; right: 42px; top: 50%; transform: translateY(-50%); z-index: 20; list-style: none; margin: 0; padding: 0; display: grid; gap: 27px; justify-items: center; }
+.ny-dots { transition: opacity .3s ease; }
+.ny-dots.is-hidden { opacity: 0; }
 .ny-dots li { width: 7px; height: 7px; border-radius: 50%; background: rgba(243, 235, 221, .35); transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), background .3s ease, box-shadow .3s ease; }
 .ny-dots li.is-on { background: var(--ny-gold-2); transform: scale(1.7); box-shadow: 0 0 10px rgba(226, 199, 125, .7); }
 
@@ -102,7 +108,7 @@
 
 /* Positions are the Figma P1.1 frame (1440 x 900) as percentages of the stage */
 .ny-hero__scene { position: absolute; inset: 0; z-index: 2; }
-.ny-wordmark { position: absolute; left: 50%; width: min(64%, 900px); height: auto; top: 50%; transform: translate(-50%, -50%); opacity: .16; filter: blur(.3px); transition: opacity .6s ease; pointer-events: none; }
+.ny-wordmark { position: absolute; left: 50%; width: min(64%, 900px); height: auto; top: 50%; transform: translate(-50%, -50%); opacity: .16; transition: opacity .6s ease; pointer-events: none; }
 .ny-hero.is-box .ny-wordmark { opacity: .1; }
 .ny-mark { position: absolute; left: 38.3%; top: 43%; width: clamp(48px, 5.1%, 78px); border-radius: 50%; animation: ny-bob 5.6s ease-in-out infinite alternate; }
 .ny-mark img { display: block; width: 100%; height: auto; }
@@ -117,7 +123,7 @@
 .ny-product__item picture { display: block; height: 100%; }
 .ny-product__item img { display: block; height: 100%; width: auto; margin: 0 auto; }
 .ny-product__item--box picture { height: 86%; align-self: center; }
-.ny-product__item--box img { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .4)); }
+.ny-product__item--box img { }
 .ny-product__shadow { position: absolute; left: 0; right: 0; bottom: -7%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .45), transparent); animation: ny-shadow 5.6s ease-in-out infinite alternate; }
 @keyframes ny-shadow { from { transform: scale(1); opacity: .9; } to { transform: scale(.78); opacity: .55; } }
 
@@ -132,11 +138,11 @@
 .ny-vis { position: absolute; margin: 0; inset: 0; display: grid; place-items: center; opacity: 0; transform: rotateY(90deg); transition: opacity .2s ease, transform .45s cubic-bezier(.45, 0, .55, 1); backface-visibility: hidden; }
 .ny-vis.is-on { opacity: 1; transform: none; transition: opacity .2s ease .22s, transform .45s cubic-bezier(.45, 0, .55, 1) .22s; }
 .ny-vis.is-out { opacity: 0; transform: rotateY(-90deg); }
-.ny-vis--card picture { display: block; width: min(540px, 76%, calc((100vh - var(--hdr) - 150px) * .744)); margin-top: 40px; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .35)); transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.ny-vis--card picture { display: block; width: min(540px, 76%, calc((100vh - var(--hdr) - 150px) * .744)); margin-top: 40px; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
 .ny-vis--card picture img { display: block; width: 100%; height: auto; }
 .ny-vis--card:hover picture { transform: translateY(-6px) scale(1.015); }
 .ny-vis--boxes, .ny-vis--range { place-items: initial; }
-.ny-vis .b { position: absolute; height: auto; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .45)); }
+.ny-vis .b { position: absolute; height: auto; }
 .ny-vis--boxes, .ny-vis--range { animation: none; }
 .ny-vis--boxes .ny-group, .ny-vis--range .ny-group { position: absolute; inset: 0; animation: ny-float 6s ease-in-out infinite alternate; }
 .ny-vis--boxes .b1 { width: 32%; left: 12%; top: 31%; transform: rotate(-4deg); }
@@ -149,7 +155,7 @@
 .ny-vis--photo { place-items: initial; }
 .ny-vis--photo picture, .ny-vis--photo picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .ny-vis--photo::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 22%; background: linear-gradient(rgba(10, 31, 26, .65), transparent); z-index: 1; }
-.ny-vis--photo .ny-vis__box { position: absolute; width: 30%; right: -7%; bottom: 4%; z-index: 2; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .5)); animation: ny-float 6s ease-in-out infinite alternate; }
+.ny-vis--photo .ny-vis__box { position: absolute; width: 30%; right: -7%; bottom: 4%; z-index: 2; animation: ny-float 6s ease-in-out infinite alternate; }
 
 .ny-bot--deco { right: 0; bottom: 0; width: 160px; opacity: 0; transform: translate(40px, 40px) rotate(-12deg); transition: opacity .6s ease, transform .9s cubic-bezier(.22, 1, .36, 1); }
 .ny-bot--deco.is-on { opacity: .55; transform: translate(26%, 10%); }
@@ -185,13 +191,11 @@
 .ny .ny-btn, .ny .ny-btn:hover, .ny .ny-btn:focus-visible { color: #10231B; text-decoration: none; }
 .ny-btn:hover { background: #E2C77D; transform: translateY(-2px); }
 .ny-btn:hover span { transform: translateX(4px); }
-.ny-shine-border::after { inset: -3px; padding: 2px; }
 
 .ny-page .pager { position: relative; z-index: 3; padding-top: 60px; padding-bottom: 40px; }
 
 /* ================= MOBILE (P2.x) ================= */
 @media (max-width: 860px) {
-  .ny { background-attachment: scroll; }
   .ny-dots { display: none; }
   .ny-hero { height: 200svh; }
   .ny-hero__copy { left: 24px; right: 24px; top: 20px; }
@@ -250,3 +254,8 @@
   .ny-product__item, .ny-vis { transform: none !important; transition: opacity .2s ease !important; }
   .ny-sheet > * { opacity: 1; transform: none; }
 }
+
+/* Smooth scrolling: animated pieces live on their own layers, and nothing animates off screen */
+.ny-product__float, .ny-product__shadow, .ny-group, .ny-bot--leaf, .ny-bot--deco img, .ny-cue__line { will-change: transform; }
+.ny-hero:not(.is-live) *, .ny-story:not(.is-live) .ny-story__stage * { animation-play-state: paused !important; }
+.ny-vis--card picture { will-change: auto; }

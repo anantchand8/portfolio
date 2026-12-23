@@ -5,9 +5,11 @@
   var page = document.body;
   function setHdr() { if (header) page.style.setProperty("--hdr", header.offsetHeight + "px"); }
   setHdr(); window.addEventListener("resize", setHdr);
+  if (header && "ResizeObserver" in window) new ResizeObserver(function () { setHdr(); window.dispatchEvent(new Event("ny:layout")); }).observe(header);
 
   var dots = document.querySelectorAll(".ny-dots li");
-  function dot(i) { dots.forEach(function (d, k) { d.classList.toggle("is-on", k === i); }); }
+  var dotNow = -1;
+  function dot(i) { if (i === dotNow) return; dotNow = i; dots.forEach(function (d, k) { d.classList.toggle("is-on", k === i); }); }
 
   /* Swap one item for another with a turn on the vertical axis, like turning a box in your hand */
   function swap(list, next, cur) {
@@ -46,12 +48,17 @@
   /* One scroll moves one step: bottle, then the box, then the story comes straight up */
   if (hero && !calm) {
     var busy = false, touchY = null;
+    var stopCache = null;
+    window.addEventListener("resize", function () { stopCache = null; });
+    window.addEventListener("ny:layout", function () { stopCache = null; });
     function stops() {
+      if (stopCache) return stopCache;
       var top = hero.offsetTop - (header ? header.offsetHeight : 0);
       var span = hero.offsetHeight - (window.innerHeight - (header ? header.offsetHeight : 0));
       var story = document.querySelector("[data-story]");
       var end = story ? story.offsetTop - (header ? header.offsetHeight : 0) : top + hero.offsetHeight;
-      return [Math.max(0, top), Math.max(0, top + span), Math.max(0, end)];
+      stopCache = [Math.max(0, top), Math.max(0, top + span), Math.max(0, end)];
+      return stopCache;
     }
     function glide(to) {
       busy = true;
@@ -75,7 +82,7 @@
     /* A trackpad sends a stream of wheel events per swipe, plus momentum after it.
        One swipe = one step: after a step, wait for the stream to go quiet before the next. */
     var lastWheel = 0, armed = true;
-    window.addEventListener("wheel", function (e) {
+    function onWheel(e) {
       if (e.ctrlKey) return;
       var now = performance.now();
       var gap = now - lastWheel;
@@ -91,9 +98,9 @@
       if (busy || !armed) return;
       armed = false;
       glide(to);
-    }, { passive: false });
+    }
     window.addEventListener("touchstart", function (e) { touchY = e.touches[0].clientY; }, { passive: true });
-    window.addEventListener("touchmove", function (e) {
+    function onTouchMove(e) {
       if (touchY === null) return;
       var dy = touchY - e.touches[0].clientY;
       if (Math.abs(dy) < 8) return;
@@ -101,8 +108,27 @@
       if (to === null) return;
       e.preventDefault();
       if (!busy) { glide(to); touchY = null; }
-    }, { passive: false });
+    }
+    /* Non-passive listeners make every scroll wait for script, so they only exist near the hero */
+    var hooked = false;
+    function hook() {
+      var near = window.scrollY <= stops()[2] + 40;
+      if (near && !hooked) { window.addEventListener("wheel", onWheel, { passive: false }); window.addEventListener("touchmove", onTouchMove, { passive: false }); hooked = true; }
+      else if (!near && hooked) { window.removeEventListener("wheel", onWheel); window.removeEventListener("touchmove", onTouchMove); hooked = false; }
+    }
+    hook();
+    window.addEventListener("scroll", hook, { passive: true });
     window.addEventListener("touchend", function () { touchY = null; }, { passive: true });
+  }
+
+  /* Only the section on screen animates */
+  if ("IntersectionObserver" in window) {
+    var live = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle("is-live", e.isIntersecting); });
+      var any = document.querySelector(".ny-hero.is-live, .ny-story.is-live");
+      var d = document.querySelector(".ny-dots"); if (d) d.classList.toggle("is-hidden", !any);
+    });
+    document.querySelectorAll(".ny-hero, .ny-story").forEach(function (el) { live.observe(el); });
   }
 
   /* ---------- Story: the visual flips when a scene crosses the middle ---------- */
@@ -112,6 +138,7 @@
   if (bots[0]) bots[0].classList.add("is-on");
   function activate(i) {
     curVis = swap(vis, i, curVis);
+    scenes.forEach(function (sc, k) { sc.classList.toggle("is-active", k === i); });
     bots.forEach(function (b, k) { b.classList.toggle("is-on", k === i); });
     if (!inHero) dot(i + 1);
   }
