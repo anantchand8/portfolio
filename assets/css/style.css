@@ -1783,3 +1783,4 @@ picture > source { display: none; }
 @media (prefers-reduced-motion: reduce) { .dnt__phone, .dnt::before { animation: none; } }
 
 @container (max-width: 460px) { .dnt .mock__badge { display: none; } }
+.must-view.ny-badge { color: #EAF6EE !important; background: linear-gradient(135deg, #2F7A55, #1F5C40 60%, #174A33); box-shadow: 0 0 0 1px rgba(201,162,75,.55), 0 0 18px rgba(64,160,110,.35); }
