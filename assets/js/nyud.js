@@ -72,12 +72,25 @@
       for (var j = s.length - 1; j >= 0; j--) if (s[j] < y - 2) return s[j];
       return null;
     }
+    /* A trackpad sends a stream of wheel events per swipe, plus momentum after it.
+       One swipe = one step: after a step, wait for the stream to go quiet before the next. */
+    var lastWheel = 0, armed = true;
     window.addEventListener("wheel", function (e) {
-      if (e.ctrlKey || Math.abs(e.deltaY) < 2) return;
+      if (e.ctrlKey) return;
+      var now = performance.now();
+      var gap = now - lastWheel;
+      lastWheel = now;
+      if (!armed && !busy && gap > 220) armed = true;
+      if (Math.abs(e.deltaY) < 1) return;
       var to = target(e.deltaY > 0 ? 1 : -1);
-      if (to === null) return;
+      if (to === null) {
+        if (busy || !armed) e.preventDefault(); /* swallow momentum that belongs to the step */
+        return;
+      }
       e.preventDefault();
-      if (!busy) glide(to);
+      if (busy || !armed) return;
+      armed = false;
+      glide(to);
     }, { passive: false });
     window.addEventListener("touchstart", function (e) { touchY = e.touches[0].clientY; }, { passive: true });
     window.addEventListener("touchmove", function (e) {
