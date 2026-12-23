@@ -93,7 +93,7 @@
 @keyframes ny-sway { 0%, 100% { transform: rotate(var(--r, 0deg)); } 50% { transform: rotate(calc(var(--r, 0deg) + 5deg)) translateY(-4px); } }
 
 /* ================= HERO ================= */
-.ny-hero { position: relative; height: 420vh; }
+.ny-hero { position: relative; height: 200vh; }
 .ny-hero__stage { position: sticky; top: var(--hdr); height: calc(100vh - var(--hdr)); height: calc(100svh - var(--hdr)); overflow: hidden; }
 .ny-hero__copy { position: absolute; left: 96px; top: 54px; z-index: 3; }
 .ny-hero__pills { position: absolute; right: 96px; top: 56px; margin: 0; z-index: 3; }
@@ -102,15 +102,15 @@
 
 /* Positions are the Figma P1.1 frame (1440 x 900) as percentages of the stage */
 .ny-hero__scene { position: absolute; inset: 0; z-index: 2; }
-.ny-wordmark { position: absolute; left: 9.7%; width: 80.6%; top: 36.5%; }
-.ny-wordmark img { display: block; width: 100%; height: auto; }
+.ny-wordmark { position: absolute; left: 50%; width: min(64%, 900px); height: auto; top: 50%; transform: translate(-50%, -50%); opacity: .16; filter: blur(.3px); transition: opacity .6s ease; pointer-events: none; }
+.ny-hero.is-box .ny-wordmark { opacity: .1; }
 .ny-mark { position: absolute; left: 38.3%; top: 43%; width: clamp(48px, 5.1%, 78px); border-radius: 50%; animation: ny-bob 5.6s ease-in-out infinite alternate; }
 .ny-mark img { display: block; width: 100%; height: auto; }
 @keyframes ny-bob { from { transform: translateY(0); } to { transform: translateY(-10px); } }
 
 .ny-product { position: absolute; left: 50%; top: 14.8%; height: 65.5%; aspect-ratio: 401 / 590; transform: translateX(-50%); perspective: 1400px; }
 .ny-product__float { position: relative; height: 100%; animation: ny-float 5.6s ease-in-out infinite alternate; }
-@keyframes ny-float { from { transform: translateY(0) rotate(-1.4deg); } to { transform: translateY(-24px) rotate(1.4deg); } }
+@keyframes ny-float { from { transform: translateY(0) rotate(-.6deg); } to { transform: translateY(-14px) rotate(.6deg); } }
 .ny-product__item { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: rotateY(90deg) scale(.92); transition: opacity .25s ease .2s, transform .45s cubic-bezier(.45, 0, .2, 1); backface-visibility: hidden; }
 .ny-product__item.is-on { opacity: 1; transform: none; transition: opacity .25s ease .2s, transform .5s cubic-bezier(.2, .8, .2, 1) .2s; }
 .ny-product__item.is-out { opacity: 0; transform: rotateY(-90deg) scale(.92); transition: opacity .2s ease, transform .4s cubic-bezier(.45, 0, .8, .4); }
@@ -119,13 +119,13 @@
 .ny-product__item--box picture { height: 86%; align-self: center; }
 .ny-product__item--box img { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .4)); }
 .ny-product__shadow { position: absolute; left: 0; right: 0; bottom: -7%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .45), transparent); animation: ny-shadow 5.6s ease-in-out infinite alternate; }
-@keyframes ny-shadow { from { transform: scale(1); opacity: .9; } to { transform: scale(.86); opacity: .6; } }
+@keyframes ny-shadow { from { transform: scale(1); opacity: .9; } to { transform: scale(.78); opacity: .55; } }
 
 /* ================= STORY ================= */
 .ny-story { position: relative; }
 .ny-story__stage { position: sticky; top: var(--hdr); height: calc(100vh - var(--hdr)); height: calc(100svh - var(--hdr)); overflow: hidden; z-index: 0; }
 .ny-brandbar { position: absolute; left: 96px; right: 96px; top: 26px; display: flex; justify-content: space-between; align-items: center; z-index: 4; }
-.ny-logo img { display: block; width: 200px; height: auto; }
+.ny-logo { display: block; width: 200px; height: auto; }
 .ny-brandbar__tag { margin: 0; font: 500 12px/1 var(--ny-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ny-gold); }
 
 .ny-visuals { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; perspective: 1600px; }
@@ -136,13 +136,15 @@
 .ny-vis--card picture img { display: block; width: 100%; height: auto; }
 .ny-vis--card:hover picture { transform: translateY(-6px) scale(1.015); }
 .ny-vis--boxes, .ny-vis--range { place-items: initial; }
-.ny-vis .b { position: absolute; height: auto; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .45)); animation: ny-float 6s ease-in-out infinite alternate; }
-.ny-vis--boxes .b1 { width: 32%; left: 12%; top: 31%; transform: rotate(-4deg); animation-delay: -1s; }
-.ny-vis--boxes .b2 { width: 32%; left: 50%; top: 33%; animation-delay: -2.4s; }
-.ny-vis--boxes .b3 { width: 34%; left: 30%; top: 26%; animation-delay: -3.6s; }
-.ny-vis--range .b1 { width: 21%; left: 9%; top: 45%; animation-delay: -1s; }
-.ny-vis--range .b2 { width: 25%; left: 30%; top: 37%; animation-delay: -2s; }
-.ny-vis--range .b3 { width: 34%; left: 48%; top: 28%; animation-delay: -3s; }
+.ny-vis .b { position: absolute; height: auto; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .45)); }
+.ny-vis--boxes, .ny-vis--range { animation: none; }
+.ny-vis--boxes .ny-group, .ny-vis--range .ny-group { position: absolute; inset: 0; animation: ny-float 6s ease-in-out infinite alternate; }
+.ny-vis--boxes .b1 { width: 32%; left: 12%; top: 31%; transform: rotate(-4deg); }
+.ny-vis--boxes .b2 { width: 32%; left: 50%; top: 33%; }
+.ny-vis--boxes .b3 { width: 34%; left: 30%; top: 26%; }
+.ny-vis--range .b1 { width: 21%; left: 9%; top: 45%; }
+.ny-vis--range .b2 { width: 25%; left: 30%; top: 37%; }
+.ny-vis--range .b3 { width: 34%; left: 48%; top: 28%; }
 .ny-floor { position: absolute; left: 14%; right: 14%; top: 82%; height: 5%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .5), transparent); }
 .ny-vis--photo { place-items: initial; }
 .ny-vis--photo picture, .ny-vis--photo picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
@@ -180,6 +182,7 @@
   transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background .3s ease;
 }
 .ny-btn span { transition: transform .3s ease; }
+.ny .ny-btn, .ny .ny-btn:hover, .ny .ny-btn:focus-visible { color: #10231B; text-decoration: none; }
 .ny-btn:hover { background: #E2C77D; transform: translateY(-2px); }
 .ny-btn:hover span { transform: translateX(4px); }
 .ny-shine-border::after { inset: -3px; padding: 2px; }
@@ -190,23 +193,23 @@
 @media (max-width: 860px) {
   .ny { background-attachment: scroll; }
   .ny-dots { display: none; }
-  .ny-hero { height: 400svh; }
+  .ny-hero { height: 200svh; }
   .ny-hero__copy { left: 24px; right: 24px; top: 20px; }
   .ny-title { font-size: 31px; line-height: 1.12; margin-top: 10px; }
   .ny-eyebrow { font-size: 11px; letter-spacing: .2em; }
-  .ny-hero__pills { left: 24px; right: 24px; top: 132px; gap: 8px; }
+  .ny-hero__pills { left: 24px; right: 24px; top: 112px; gap: 8px; }
   .ny-hero__pills li { padding: 8px 14px; font-size: 12px; }
-  .ny-wordmark { left: 4%; width: 92%; top: 50.5%; }
+  .ny-wordmark { width: 92%; top: 55%; }
   .ny-product { top: 34%; height: 43%; }
   .ny-mark { display: none; }
-  .ny-hero__text { left: 24px; right: 24px; width: auto; bottom: 62px; font-size: 13px; line-height: 21px; }
+  .ny-hero__text { left: 24px; right: 24px; width: auto; bottom: 34px; font-size: 13px; line-height: 21px; }
   .ny-hero__cue { left: 24px; bottom: 26px; }
   .ny-bot--a, .ny-bot--b { display: none; }
   .ny-glow--warm { width: 560px; height: 560px; }
 
   .ny-story__stage { height: min(470px, 58svh); }
   .ny-brandbar { left: 20px; right: 20px; top: 14px; }
-  .ny-logo img { width: 120px; }
+  .ny-logo { width: 120px; }
   .ny-brandbar__tag { display: none; }
   .ny-visuals { width: 100%; }
   .ny-vis--card picture { width: auto; height: calc(min(470px, 58svh) - 70px); margin-top: 40px; }

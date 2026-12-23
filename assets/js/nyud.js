@@ -29,7 +29,8 @@
     var r = hero.getBoundingClientRect();
     var span = hero.offsetHeight - window.innerHeight;
     var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-    var step = Math.min(items.length - 1, Math.floor(p * items.length * 0.999));
+    var step = p >= 0.5 ? 1 : 0;
+    hero.classList.toggle("is-box", step === 1);
     heroStep = swap(items, step, heroStep);
     var nowIn = r.bottom > window.innerHeight * 0.5;
     inHero = nowIn;
@@ -42,15 +43,53 @@
   }, { passive: true });
   onScroll();
 
-  /* Subtle tilt toward the cursor on the hero product (mouse only) */
-  var prod = hero && hero.querySelector("[data-product]");
-  if (prod && !calm && window.matchMedia("(hover: hover)").matches) {
-    hero.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse") return;
-      var x = e.clientX / window.innerWidth - 0.5, y = e.clientY / window.innerHeight - 0.5;
-      prod.style.transform = "translateX(-50%) rotateY(" + (x * 10).toFixed(2) + "deg) rotateX(" + (-y * 6).toFixed(2) + "deg)";
-    });
-    hero.addEventListener("pointerleave", function () { prod.style.transform = ""; });
+  /* One scroll moves one step: bottle, then the box, then the story comes straight up */
+  if (hero && !calm) {
+    var busy = false, touchY = null;
+    function stops() {
+      var top = hero.offsetTop - (header ? header.offsetHeight : 0);
+      var span = hero.offsetHeight - (window.innerHeight - (header ? header.offsetHeight : 0));
+      var story = document.querySelector("[data-story]");
+      var end = story ? story.offsetTop - (header ? header.offsetHeight : 0) : top + hero.offsetHeight;
+      return [Math.max(0, top), Math.max(0, top + span), Math.max(0, end)];
+    }
+    function glide(to) {
+      busy = true;
+      var from = window.scrollY, d = to - from, t0 = null, ms = 720;
+      function f(ts) {
+        if (t0 === null) t0 = ts;
+        var k = Math.min(1, (ts - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        window.scrollTo(0, from + d * e);
+        if (k < 1) requestAnimationFrame(f); else setTimeout(function () { busy = false; }, 120);
+      }
+      requestAnimationFrame(f);
+    }
+    function target(dir) {
+      var s = stops(), y = window.scrollY;
+      if (y > s[2] + 2) return null;               /* already past the hero: scroll normally */
+      if (dir > 0) { for (var i = 0; i < s.length; i++) if (s[i] > y + 2) return s[i]; return null; }
+      if (y <= s[0] + 2) return null;
+      for (var j = s.length - 1; j >= 0; j--) if (s[j] < y - 2) return s[j];
+      return null;
+    }
+    window.addEventListener("wheel", function (e) {
+      if (e.ctrlKey || Math.abs(e.deltaY) < 2) return;
+      var to = target(e.deltaY > 0 ? 1 : -1);
+      if (to === null) return;
+      e.preventDefault();
+      if (!busy) glide(to);
+    }, { passive: false });
+    window.addEventListener("touchstart", function (e) { touchY = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener("touchmove", function (e) {
+      if (touchY === null) return;
+      var dy = touchY - e.touches[0].clientY;
+      if (Math.abs(dy) < 8) return;
+      var to = target(dy > 0 ? 1 : -1);
+      if (to === null) return;
+      e.preventDefault();
+      if (!busy) { glide(to); touchY = null; }
+    }, { passive: false });
+    window.addEventListener("touchend", function () { touchY = null; }, { passive: true });
   }
 
   /* ---------- Story: the visual flips when a scene crosses the middle ---------- */
