@@ -121,12 +121,22 @@
     window.addEventListener("touchend", function () { touchY = null; }, { passive: true });
   }
 
+  /* Dots show only while the story is pinned, not over the links and footer below it */
+  var pagerOn = false;
+  function syncDots() {
+    var any = document.querySelector(".ny-hero.is-live, .ny-story.is-live");
+    var d = document.querySelector(".ny-dots"); if (d) d.classList.toggle("is-hidden", !any || pagerOn);
+  }
+  var pager = document.querySelector(".ny-page .pager");
+  if (pager && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { pagerOn = es[0].isIntersecting; syncDots(); }).observe(pager);
+  }
+
   /* Only the section on screen animates */
   if ("IntersectionObserver" in window) {
     var live = new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.target.classList.toggle("is-live", e.isIntersecting); });
-      var any = document.querySelector(".ny-hero.is-live, .ny-story.is-live");
-      var d = document.querySelector(".ny-dots"); if (d) d.classList.toggle("is-hidden", !any);
+      syncDots();
     });
     document.querySelectorAll(".ny-hero, .ny-story").forEach(function (el) { live.observe(el); });
   }
