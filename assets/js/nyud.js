@@ -58,6 +58,22 @@
     document.querySelectorAll(".ny-hero, .ny-story").forEach(function (el) { live.observe(el); });
   }
 
+  /* Story pictures load just before they are needed, and never on phones (they are hidden there) */
+  var deferred = false;
+  function loadVisuals() {
+    if (deferred) return; deferred = true;
+    document.querySelectorAll(".ny-story__stage [data-srcset]").forEach(function (el) { el.srcset = el.getAttribute("data-srcset"); el.removeAttribute("data-srcset"); });
+    document.querySelectorAll(".ny-story__stage [data-src]").forEach(function (el) { el.src = el.getAttribute("data-src"); el.removeAttribute("data-src"); });
+  }
+  if (!phone.matches) {
+    var storyEl = document.querySelector("[data-story]");
+    if (storyEl && "IntersectionObserver" in window) {
+      var near = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { loadVisuals(); near.disconnect(); } }, { rootMargin: "0px 0px 120% 0px" });
+      near.observe(storyEl);
+    } else { loadVisuals(); }
+    window.addEventListener("load", function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(loadVisuals); });
+  }
+
   /* ---------- Story: the visual flips when a scene crosses the middle ---------- */
   var vis = Array.prototype.slice.call(document.querySelectorAll("[data-vis]"));
   var bots = Array.prototype.slice.call(document.querySelectorAll("[data-bot]"));

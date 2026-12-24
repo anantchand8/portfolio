@@ -1,3 +1,6 @@
+/* Fonts are served from this site: no extra connection to a font server */
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(../fonts/ad/bricolage-grotesque-latin-wght-normal.woff2) format("woff2-variations"), url(../fonts/ad/bricolage-grotesque-latin-wght-normal.woff2) format("woff2"); }
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/ad/caveat-latin-700-normal.woff2) format("woff2"); }
 /* =========================================================
    Account Dashboard case study only.
    Keeps the deck's quirky look (stickers, ink outlines,
