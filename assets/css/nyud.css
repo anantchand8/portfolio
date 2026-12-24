@@ -198,20 +198,20 @@
 @media (max-width: 860px) {
   .ny-dots { display: none; }
 
-  /* Hero: one screen, the bottle floats, nothing is pinned */
+  /* Hero: a simple column, so nothing overlaps on any phone height */
   .ny-hero { height: auto; }
-  .ny-hero__stage { position: relative; top: 0; height: auto; min-height: calc(100svh - var(--hdr)); padding-bottom: 24px; }
-  .ny-hero__copy { left: 24px; right: 24px; top: 20px; }
+  .ny-hero__stage { position: relative; top: 0; height: auto; min-height: 0; display: flex; flex-direction: column; padding: 22px 24px 32px; overflow: hidden; }
+  .ny-hero__copy, .ny-hero__pills, .ny-hero__text, .ny-hero__scene { position: relative; inset: auto; left: auto; right: auto; top: auto; bottom: auto; width: auto; }
   .ny-title { font-size: 31px; line-height: 1.12; margin-top: 10px; }
   .ny-eyebrow { font-size: 11px; letter-spacing: .2em; }
-  .ny-hero__pills { left: 24px; right: 24px; top: 134px; gap: 8px; }
+  .ny-hero__pills { margin: 18px 0 0; gap: 8px; }
   .ny-hero__pills li { padding: 8px 14px; font-size: 12px; }
-  .ny-wordmark { width: 92%; top: 55%; }
-  .ny-product { top: 36%; height: 40%; }
-  .ny-product__item[data-step="0"] { opacity: 1; transform: none; }
-  .ny-hero__text { left: 24px; right: 24px; width: auto; bottom: 28px; font-size: 13px; line-height: 21px; }
+  .ny-hero__scene { height: clamp(300px, 52svh, 440px); margin: 18px -24px 0; }
+  .ny-wordmark { width: 92%; top: 50%; }
+  .ny-product { top: 4%; height: 84%; }
+  .ny-hero__text { margin: 18px 0 0; font-size: 14px; line-height: 22px; }
   .ny-bot--a, .ny-bot--b { display: none; }
-  .ny-glow--warm { width: 560px; height: 560px; }
+  .ny-glow--warm { width: 560px; height: 560px; top: 55%; }
 
   /* Story: no pinned stage; each scene carries its own picture */
   .ny-story__stage { display: none; }
