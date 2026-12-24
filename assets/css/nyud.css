@@ -194,59 +194,49 @@
 
 .ny-page .pager { position: relative; z-index: 3; padding-top: 60px; padding-bottom: 40px; }
 
-/* ================= MOBILE (P2.x) ================= */
+/* ================= MOBILE: plain scrolling ================= */
+.ny-mmedia { display: none; }
 @media (max-width: 860px) {
   .ny-dots { display: none; }
-  .ny-hero { height: 200svh; }
+
+  /* Hero: one screen, the bottle floats, nothing is pinned */
+  .ny-hero { height: auto; }
+  .ny-hero__stage { position: relative; top: 0; height: auto; min-height: calc(100svh - var(--hdr)); padding-bottom: 24px; }
   .ny-hero__copy { left: 24px; right: 24px; top: 20px; }
   .ny-title { font-size: 31px; line-height: 1.12; margin-top: 10px; }
   .ny-eyebrow { font-size: 11px; letter-spacing: .2em; }
   .ny-hero__pills { left: 24px; right: 24px; top: 134px; gap: 8px; }
   .ny-hero__pills li { padding: 8px 14px; font-size: 12px; }
   .ny-wordmark { width: 92%; top: 55%; }
-  .ny-product { top: 34%; height: 43%; }
-  .ny-mark { display: none; }
-  .ny-hero__text { left: 24px; right: 24px; width: auto; bottom: 34px; font-size: 13px; line-height: 21px; }
-  .ny-hero__cue { left: 24px; bottom: 26px; }
+  .ny-product { top: 36%; height: 40%; }
+  .ny-product__item[data-step="1"] { display: none; }
+  .ny-product__item[data-step="0"] { opacity: 1; transform: none; }
+  .ny-hero__text { left: 24px; right: 24px; width: auto; bottom: 28px; font-size: 13px; line-height: 21px; }
   .ny-bot--a, .ny-bot--b { display: none; }
   .ny-glow--warm { width: 560px; height: 560px; }
 
-  .ny-story__stage { height: min(470px, 58svh); }
-  .ny-brandbar { left: 20px; right: 20px; top: 14px; }
-  .ny-logo { width: 120px; }
-  .ny-brandbar__tag { display: none; }
-  .ny-visuals { width: 100%; }
-  .ny-vis--card picture { width: auto; height: calc(min(470px, 58svh) - 70px); margin-top: 40px; }
-  .ny-vis--card picture img { height: 100%; width: auto; }
-  .ny-vis--boxes .b1 { width: 28%; left: 14%; top: 26%; }
-  .ny-vis--boxes .b2 { width: 28%; left: 56%; top: 28%; }
-  .ny-vis--boxes .b3 { width: 31%; left: 34.5%; top: 20%; }
-  .ny-vis--range .b1 { width: 20%; left: 12%; top: 40%; }
-  .ny-vis--range .b2 { width: 24%; left: 33%; top: 32%; }
-  .ny-vis--range .b3 { width: 31%; left: 54%; top: 22%; }
-  .ny-vis--photo .ny-vis__box { width: 26%; right: 6%; bottom: 6%; }
-  .ny-bot--deco { display: none; }
-  .ny-floor { top: 66%; }
-
+  /* Story: no pinned stage; each scene carries its own picture */
+  .ny-story__stage { display: none; }
   .ny-scenes { margin-top: 0; }
-  .ny-scene { min-height: 0; display: block; padding: 0; margin-top: 46svh; }
-  .ny-scene:first-child { margin-top: 0; }
-  .ny-sheet {
-    max-width: none; padding: 30px 24px 40px; border-radius: 26px 26px 0 0;
-    background: linear-gradient(180deg, #14302B, #0F2620 60%, #0A1F1A);
-    border-top: 1px solid rgba(201, 162, 75, .35);
-    box-shadow: 0 -24px 40px -12px rgba(0, 0, 0, .55);
-    min-height: calc(100svh - var(--hdr) - min(470px, 58svh));
-  }
-  .ny-sheet::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 4px; background: rgba(243, 235, 221, .25); margin: -14px auto 20px; }
+  .ny-scene { min-height: 0; display: block; padding: 48px 24px 8px; border-top: 1px solid rgba(201, 162, 75, .16); }
+  .ny-sheet { max-width: none; }
+  .ny-mmedia { display: block; margin: 0 0 28px; }
+  .ny-mmedia--card img { display: block; width: min(100%, 360px); height: auto; margin: 0 auto; }
+  .ny-mmedia--photo { margin-left: -24px; margin-right: -24px; }
+  .ny-mmedia--photo img { display: block; width: 100%; height: 420px; object-fit: cover; object-position: center 20%; }
+  .ny-mmedia--row { display: flex; justify-content: center; align-items: flex-end; gap: 0; padding: 10px 0 0; background: radial-gradient(closest-side, rgba(226, 199, 125, .16), transparent 75%); }
+  .ny-mmedia--row img { width: 31%; height: auto; }
+  .ny-mmedia--row img:nth-child(2) { width: 36%; margin: 0 -4%; position: relative; z-index: 1; }
   .ny-h2 { font-size: 34px; line-height: 1.1; margin-top: 14px; }
   .ny-body { font-size: 15px; line-height: 24px; margin-top: 16px; }
   .ny-pills { margin-top: 20px; gap: 8px; }
   .ny-pills li { padding: 8px 14px; font-size: 12px; }
-  .ny-sheet .ny-cue { margin-top: 30px; }
+  .ny-sheet .ny-cue { margin-top: 28px; }
   .ny-steps h3 { font-size: 22px; }
   .ny-steps p { font-size: 14px; line-height: 21px; }
-  .ny-btn { margin-top: 32px; }
+  .ny-btn { margin-top: 28px; }
+  /* show text right away: no fade-in waits while scrolling */
+  .ny-sheet > * { opacity: 1; transform: none; transition: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

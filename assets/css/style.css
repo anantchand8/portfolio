@@ -1784,3 +1784,13 @@ picture > source { display: none; }
 
 @container (max-width: 460px) { .dnt .mock__badge { display: none; } }
 .must-view.ny-badge { color: #EAF6EE !important; background: linear-gradient(135deg, #2F7A55, #1F5C40 60%, #174A33); box-shadow: 0 0 0 1px rgba(201,162,75,.55), 0 0 18px rgba(64,160,110,.35); }
+
+/* Case study: live-site call to action at the top */
+.cs-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); margin: var(--s-5) 0 var(--s-6); }
+.btn--live { gap: .6em; }
+.btn--ghost { background: transparent; color: var(--ink); border-color: var(--rule-strong); }
+.btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
+.live-dot { width: .55em; height: .55em; border-radius: 50%; background: #3BD67A; box-shadow: 0 0 0 0 rgba(59, 214, 122, .6); animation: live-ping 1.8s ease-out infinite; }
+@keyframes live-ping { 0% { box-shadow: 0 0 0 0 rgba(59, 214, 122, .55); } 80%, 100% { box-shadow: 0 0 0 .6em rgba(59, 214, 122, 0); } }
+.cs-cta__note { font-size: var(--t-xs); color: var(--ink-3); max-width: 28em; }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }

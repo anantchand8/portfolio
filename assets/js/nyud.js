@@ -1,6 +1,7 @@
 /* NYUD case study: pinned hero product swap, pinned story visual that flips per scene. */
 (function () {
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var phone = window.matchMedia("(max-width: 860px)");
   var header = document.querySelector(".site-header");
   var page = document.body;
   function setHdr() { if (header) page.style.setProperty("--hdr", header.offsetHeight + "px"); }
@@ -27,7 +28,7 @@
   var items = hero ? Array.prototype.slice.call(hero.querySelectorAll(".ny-product__item")) : [];
   var heroStep = 0, inHero = true, curVis = 0;
   function onScroll() {
-    if (!hero) return;
+    if (!hero || phone.matches) return;
     var r = hero.getBoundingClientRect();
     var span = hero.offsetHeight - window.innerHeight;
     var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
@@ -46,7 +47,7 @@
   onScroll();
 
   /* One scroll moves one step: bottle, then the box, then the story comes straight up */
-  if (hero && !calm) {
+  if (hero && !calm && !phone.matches) {
     var busy = false, touchY = null;
     var stopCache = null;
     window.addEventListener("resize", function () { stopCache = null; });
