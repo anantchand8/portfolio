@@ -83,3 +83,4 @@
   .sm-hero > div, .smt > div, .sm-flow li, .is-live .sm-frame, .is-live .sm-fmt, .sm-tile figure, .sm-tile img, .sm .reveal { transition: none; }
   .sm-flow li { opacity: 1; transform: none; }
 }
+.sm-tabs button:hover, .sm-tabs button[aria-pressed="true"] { background: var(--sun) border-box; border-color: transparent; color: var(--sun-ink); }
