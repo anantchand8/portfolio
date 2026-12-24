@@ -99,8 +99,8 @@
 @keyframes ny-sway { 0%, 100% { transform: rotate(var(--r, 0deg)); } 50% { transform: rotate(calc(var(--r, 0deg) + 5deg)) translateY(-4px); } }
 
 /* ================= HERO ================= */
-.ny-hero { position: relative; height: 200vh; }
-.ny-hero__stage { position: sticky; top: var(--hdr); height: calc(100vh - var(--hdr)); height: calc(100svh - var(--hdr)); overflow: hidden; }
+.ny-hero { position: relative; }
+.ny-hero__stage { position: relative; height: calc(100vh - var(--hdr)); height: calc(100svh - var(--hdr)); overflow: hidden; }
 .ny-hero__copy { position: absolute; left: 96px; top: 54px; z-index: 3; }
 .ny-hero__pills { position: absolute; right: 96px; top: 56px; margin: 0; z-index: 3; }
 .ny-hero__text { position: absolute; right: 110px; bottom: 76px; width: 300px; margin: 0; font: 400 14px/23px var(--ny-sans); color: var(--ny-ink-2); z-index: 3; }
@@ -109,7 +109,6 @@
 /* Positions are the Figma P1.1 frame (1440 x 900) as percentages of the stage */
 .ny-hero__scene { position: absolute; inset: 0; z-index: 2; }
 .ny-wordmark { position: absolute; left: 50%; width: min(64%, 900px); height: auto; top: 50%; transform: translate(-50%, -50%); opacity: .16; transition: opacity .6s ease; pointer-events: none; }
-.ny-hero.is-box .ny-wordmark { opacity: .1; }
 .ny-mark { position: absolute; left: 38.3%; top: 43%; width: clamp(48px, 5.1%, 78px); border-radius: 50%; animation: ny-bob 5.6s ease-in-out infinite alternate; }
 .ny-mark img { display: block; width: 100%; height: auto; }
 @keyframes ny-bob { from { transform: translateY(0); } to { transform: translateY(-10px); } }
@@ -209,7 +208,6 @@
   .ny-hero__pills li { padding: 8px 14px; font-size: 12px; }
   .ny-wordmark { width: 92%; top: 55%; }
   .ny-product { top: 36%; height: 40%; }
-  .ny-product__item[data-step="1"] { display: none; }
   .ny-product__item[data-step="0"] { opacity: 1; transform: none; }
   .ny-hero__text { left: 24px; right: 24px; width: auto; bottom: 28px; font-size: 13px; line-height: 21px; }
   .ny-bot--a, .ny-bot--b { display: none; }
