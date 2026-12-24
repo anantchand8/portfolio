@@ -18,6 +18,7 @@ Deploy by dragging the folder to Netlify, or pushing to GitHub Pages / Vercel.
 │   ├── pearl-conversational-ai.html   Lead case study
 │   ├── dental-lead-gen.html           0 to 1 case study
 │   ├── seo-answer-pages.html          Consolidation case study
+│   ├── social-templates.html          Figma Buzz social template library
 │   └── account-security.html          Pearl Account Dashboard (passkeys, SSO)
 ├── /ai.html              How I work with AI (not a case study)
 ├── /more-work.html       Account & security · Customer Care · Decathlon
